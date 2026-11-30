@@ -1,4 +1,4 @@
-﻿Name;Segment;Location;Side;BodyView;X;Y
+﻿Marker;Segment;Location;Side;BodyView;X;Y
 HV;head;Top of the head in the mid-sagittal plane;unilateral;front;;
 SEL;head;Greatest indentation of the nasal root depression in the mid-sagittal plane;unilateral;front;;
 C7;trunk;Superior tip of the spine of the 7th cervical vertebra;unilateral;back;;
