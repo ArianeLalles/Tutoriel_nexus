@@ -37,7 +37,7 @@ S’il y a un pic absurde, sélectionner la zone à effacer en déplaçant la ba
 <img src="images/delete_range.png" width="450">
 </figure>
 
-Dans <b>Tools** > **label</b>, on peut voir la taille des trous. Et naviguer d’un trou à l’autre en cliquant sur <b>Prev** / **Next gap</b>. 
+Dans <b>Tools</b> > <b>label</b>, on peut voir la taille des trous. Et naviguer d’un trou à l’autre en cliquant sur <b>Prev</b> / <b>Next gap</b>. 
 <figure>
 <img src="images/Tools_label.png" width="450">
 <img src="images/prev_gap.png" width="450">
@@ -45,11 +45,11 @@ Dans <b>Tools** > **label</b>, on peut voir la taille des trous. Et naviguer d�
 
 [Voir la vidéo YouTube pour plus d'informations](https://www.youtube.com/watch?v=KeM1K6PuanA)
 
-- Trous **< 10 frames** : **spline fill** – dans maximum gap length indiquer 10. Cliquer sur `all`
+- Trous <b>< 10 frames</b> : <b>spline fill</b> – dans maximum gap length indiquer 10. Cliquer sur <b>all</b>
 
 - Trous <b>10-20 frames</b> : possible d’utiliser le spline fill. **Bien vérifier**, à faire trou par trou
 
-- Trous <b>> 10 frames</b> : si c’est possible, privilégier le <b>Rigid body** + **pick sources</b> en sélectionnant 3 marqueurs sur le <span style="color:red">**même segment**</span>
+- Trous <b>> 10 frames</b> : si c’est possible, privilégier le <b>Rigid body</b> + <b>pick sources</b> en sélectionnant 3 marqueurs sur le <span style="color:red">**même segment**</span>
 
 <figure>
 <figcaption>
