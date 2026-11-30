@@ -137,6 +137,18 @@ function createMarkerSelector(selectedModel) {
         Hide Labels
     </button>
 
+    <button id="exportFigure"
+        style="
+            background-color:#99CCFF;
+            color:black;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;">
+        Export Figure
+    </button>
+
     <br><br>
     `;
 
@@ -183,7 +195,8 @@ function createMarkerSelector(selectedModel) {
         drawSelectedMarkers();
     });
 
-
+    document.getElementById('exportFigure')
+    .addEventListener('click', exportFigure);
 
     document
         .querySelectorAll('.marker-checkbox')
@@ -497,4 +510,24 @@ function addMarker(
 
         container.appendChild(label);
     }
+}
+
+function exportFigure() {
+
+    html2canvas(
+        document.getElementById('figure-container')
+    ).then(canvas => {
+
+        const link =
+            document.createElement('a');
+
+        link.download =
+            'marker_set.png';
+
+        link.href =
+            canvas.toDataURL('image/png');
+
+        link.click();
+    });
+
 }
