@@ -6,7 +6,7 @@
 
 Ouvrir l’acquisition Static
 
-Dans le panneau <span translate="no">**Resources**</span>, onglet <code>**Subjects**<code>, sélectionner <code>**Create a blank subject**<code>. Entrer le nom du futur Template (*Pour les projets validés CPP, entrer le nom de l'étude*).
+Dans le panneau **Resources**, onglet **Subjects**, sélectionner **Create a blank subject**. Entrer le nom du futur Template (*Pour les projets validés CPP, entrer le nom de l'étude*).
 
 <img src="images/Etape_1_creation_VST.png" width="800">
 
@@ -14,10 +14,10 @@ Dans le panneau <span translate="no">**Resources**</span>, onglet <code>**Subjec
 
 ## 2. Création des segments
 
-Dans le panneau <code>**Tools**<code>, onglet <code>**Subject Preparation**<code> 
+Dans le panneau **Tools**, onglet **Subject Preparation** 
 <img src="images/subject_preparation.png" width="300">
 
-Dans <code>**Labeling Template Builder**<code> créer les segments (pelvis, femurD, tibiaD, piedD, femurG, tibiaG, piedG).
+Dans **Labeling Template Builder** créer les segments (pelvis, femurD, tibiaD, piedD, femurG, tibiaG, piedG).
 
 Commencer par le pelvis
 
@@ -55,7 +55,7 @@ Une fois le modèle terminé, nommer les marqueurs selon le marqueur set défini
 <img src="images/marker_set.png" width="800">
 </figure>
 
-Pour différencier le côté droit et gauche, changer la couleur des marqueurs (CTRL + clic gauche pour sélectionner les marqueurs). Cliquer sur <code>**Color**<code> et modifier la couleur. Changer le radius des marqueurs médiaux (RMFE, LMFE, RMM, LMM, RFMH1, LFMH1).
+Pour différencier le côté droit et gauche, changer la couleur des marqueurs (CTRL + clic gauche pour sélectionner les marqueurs). Cliquer sur **Color** et modifier la couleur. Changer le radius des marqueurs médiaux (RMFE, LMFE, RMM, LMM, RFMH1, LFMH1).
 
 <figure>
 <img src="images/change_color_marker.png" width="800">
@@ -68,7 +68,7 @@ Si certains marqueurs ne sont présents que pendant la statique les indiquer com
 
 ## 4. Relier les segments
 
-Dans <code>**Link segments**<code>, définir le type d’articulation (*e.g.,* ball joint) et cliquer sur <code>**Link**<code> pour relier les segments (**du proximal vers le distal**). 
+Dans **Link segments**, définir le type d’articulation (*e.g.,* ball joint) et cliquer sur **Link** pour relier les segments (**du proximal vers le distal**). 
 
 1. Choisir le segment parent (pelvis)
     <figure>
@@ -89,16 +89,16 @@ Le modèle est fini, à cette étape le nom du modèle doit apparaitre en **noir
 
 ## 5. Finalisation du VST
 
-Onglet <code>**Tools** > **pipeline** > **Current pipeline**<code>, sélectionner <code>**Calibrate Labeling skeleton static**<code> 
+Onglet **Tools** > **pipeline** > **Current pipeline**, sélectionner **Calibrate Labeling skeleton static** 
 <figure>
 <img src="images/calibrate_pipeline.png" width="400">
 </figure>
 
-Dans le menu déroulant <code>**available operation** > **subject calibration**<code>, double cliquer sur <code>**Set autolabel pose**<code> et update <code>**skeleton parameters**<code>. Tout apparait dans le Current pipeline, et cliquer sur play.
+Dans le menu déroulant **available operation** > **subject calibration**, double cliquer sur **Set autolabel pose** et update **skeleton parameters**. Tout apparait dans le Current pipeline, et cliquer sur play.
 <figure>
 <img src="images/updated_calibrate_pipeline.png" width="400">
 </figure>
 
-*Si une calibration fonctionnelle est réalisée, faire la même chose en sélectionnant <code>**create labelling skeleton ROM**<code> à la place, et ajouter set autolabel pose et update skeleton parameters.*
+*Si une calibration fonctionnelle est réalisée, faire la même chose en sélectionnant **create labelling skeleton ROM** à la place, et ajouter set autolabel pose et update skeleton parameters.*
 
-Sauvegarder le sujet comme template : clic droit sur le sujet et <code>**Save labelling skeleton as template**<code>.
+Sauvegarder le sujet comme template : clic droit sur le sujet et **Save labelling skeleton as template**.

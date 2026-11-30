@@ -14,7 +14,7 @@ Ce guide décrit l'utilisation du logiciel Nexus, de l'acquisition des données 
 
 ## Pré-requis
 
-Récupérer les données exemple <code>**raw_data**<code> – elles contiennent des acquisitions Nexus réalisées sur Tapis roulant instrumenté (position statique + marche à différentes vitesses)
+Récupérer les données exemple **raw_data** – elles contiennent des acquisitions Nexus réalisées sur Tapis roulant instrumenté (position statique + marche à différentes vitesses)
 
 Ou 
 
