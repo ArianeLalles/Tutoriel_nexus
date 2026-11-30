@@ -1,0 +1,23 @@
+﻿Name;Segment;Location;Side;BodyView;X;Y
+HV;head;Top of the head in the mid-sagittal plane;unilateral;front;;
+SEL;head;Greatest indentation of the nasal root depression in the mid-sagittal plane;unilateral;front;;
+C7;trunk;Superior tip of the spine of the 7th cervical vertebra;unilateral;back;;
+A;trunk;Most lateral point on the lateral edge of the acromial process of scapula;bilateral;front;;
+SUP;trunk;Lowest point in the notch in the upper edge of the breastbone;unilateral;front;;
+PSIS;pelvis;Most prominent points on the posterior superior spine;bilateral;back;;
+ASIS;pelvis;Most prominent point on the anterior superior spine;bilateral;front;;
+MHE;arm;Most medial point on the medial epicondyle of humerus;bilateral;front;;
+LHE;arm;Most lateral point on the lateral epicondyle of humerus;bilateral;front;;
+RS;arm;Most distal point of radius;bilateral;front;;
+US;arm;Most distal point of ulna;bilateral;front;;
+HM2;arm;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;;
+MH5;arm;Medial prominent point on the medial surface of 5th metacarpal;bilateral;front;;
+LFE;leg;Most lateral point on the lateral epicondyle of femur;bilateral;front;;
+FH;leg;Superior point of the fibula;bilateral;front;;
+MFE;leg;Most medial point on the medial epicondyle of femur;bilateral;front;;
+MM;leg;Most distal point on the medial side of tibia;bilateral;front;;
+LM;leg;Lateral bony protrusion of ankle;bilateral;front;;
+CAL;leg;Posterior point of heel;bilateral;back;;
+FMH1;leg;Medial point on the head of 1st Metatarsus;bilateral;front;;
+FMH5;leg;Lateral point on the head of 5th Metatarsus;bilateral;front;;
+TT2;leg;Anterior point of 2nd toe;bilateral;front;;
