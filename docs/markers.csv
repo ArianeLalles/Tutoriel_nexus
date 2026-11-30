@@ -1,23 +1,37 @@
 ﻿Name;Segment;Location;Side;BodyView;X;Y
 HV;head;Top of the head in the mid-sagittal plane;unilateral;front;150;1
 SEL;head;Greatest indentation of the nasal root depression in the mid-sagittal plane;unilateral;front;150;41
-C7;trunk;Superior tip of the spine of the 7th cervical vertebra;unilateral;back;145;125
-A;trunk;Most lateral point on the lateral edge of the acromial process of scapula;bilateral;front;82;124
-SUP;trunk;Lowest point in the notch in the upper edge of the breastbone;unilateral;front;150;132
+C7;torso;Superior tip of the spine of the 7th cervical vertebra;unilateral;back;145;125
+A;torso;Most lateral point on the lateral edge of the acromial process of scapula;bilateral;front;82;124
+SUP;torso;Lowest point in the notch in the upper edge of the breastbone;unilateral;front;150;132
 PSIS;pelvis;Most prominent points on the posterior superior spine;bilateral;back;122;305
 ASIS;pelvis;Most prominent point on the anterior superior spine;bilateral;front;99;315
 MHE;arm;Most medial point on the medial epicondyle of humerus;bilateral;front;73;258
 LHE;arm;Most lateral point on the lateral epicondyle of humerus;bilateral;front;46;259
-RS;arm;Most distal point of radius;bilateral;front;25;357
-US;arm;Most distal point of ulna;bilateral;front;44;359
-HM2;arm;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;19;395
-MH5;arm;Medial prominent point on the medial surface of 5th metacarpal;bilateral;front;46;400
-LFE;leg;Most lateral point on the lateral epicondyle of femur;bilateral;front;103;507
+RS;forearm;Most distal point of radius, Most caudal-lateral point on the radial styloid;bilateral;front;25;357
+US;forearm;Most distal point of ulna, Most caudal-medial point on the ulnar styloid;bilateral;front;44;359
+HM2;hand;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;19;395
+MH5;hand;Medial prominent point on the medial surface of 5th metacarpal;bilateral;front;46;400
+LFE;thigh;Most lateral point on the lateral epicondyle of femur;bilateral;front;103;507
+MFE;thigh;Most medial point on the medial epicondyle of femur;bilateral;front;135;506
 FH;leg;Superior point of the fibula;bilateral;front;105;533
-MFE;leg;Most medial point on the medial epicondyle of femur;bilateral;front;135;506
-MM;leg;Most distal point on the medial side of tibia;bilateral;front;142;665
-LM;leg;Lateral bony protrusion of ankle;bilateral;front;120;671
-CAL;leg;Posterior point of heel;bilateral;back;122;719
-FMH1;leg;Medial point on the head of 1st Metatarsus;bilateral;front;129;704
-FMH5;leg;Lateral point on the head of 5th Metatarsus;bilateral;front;107;695
-TT2;leg;Anterior point of 2nd toe;bilateral;front;108;711
+MM;foot;Most distal point on the medial side of tibia, Tip of medial malleolus;bilateral;front;142;665
+LM;foot;Lateral bony protrusion of ankle, Tip of lateral malleolus;bilateral;front;120;671
+CAL;foot;Posterior point of heel;bilateral;back;122;719
+FMH1;foot;Medial point on the head of 1st Metatarsus;bilateral;front;129;704
+FMH5;foot;Lateral point on the head of 5th Metatarsus;bilateral;front;107;695
+TT2;foot;Anterior point of 2nd toe;bilateral;front;108;711
+MC;leg;The most medial point on the border of the medial tibial condyle;bilateral;front;;
+LC;leg;The most lateral point on the border of the lateral tibial condyle;bilateral;front;;
+TT;leg;Tibial tuberosity;bilateral;front;;
+T8;torso;Processus Spinosus (spinal process) of the 8th thoracic vertebra;unilateral;back;;
+IJ;torso;Deepest point of Incisura Jugularis (suprasternal notch);unilateral;front;;
+PX;torso;Processus Xiphoideus (xiphoid process), most caudal point on the sternum;unilateral;front;;
+SC;clavicle;Most ventral point on the sternoclavicular joint;bilateral;front;;
+AC;clavicle;Most dorsal point on the acromioclavicular joint (shared with the scapula);bilateral;front;82;124
+TS;scapula;Trigonum Spinae Scapulae (root of the spine), the midpoint of the triangular surface on the medial border of the scapula in line with the scapular spine;bilateral;back;;
+AI;scapula;Angulus Inferior (inferior angle), most caudal point of the scapula;bilateral;back;;
+AA;scapula;Angulus Acromialis (acromial angle), most laterodorsal point of the scapula;bilateral;back;;
+PC;scapula;Most ventral point of processus coracoideus;bilateral;back;;
+EL;arm;Most caudal point on lateral epicondyle;bilateral;front;;
+EM;arm;Most caudal point on lateral epicondyle ;bilateral;front;;
