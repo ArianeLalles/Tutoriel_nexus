@@ -100,8 +100,28 @@ function createMarkerSelector(selectedModel) {
     let html = `
     <h3>Markers</h3>
 
-    <button id="selectAllMarkers">Select All</button>
-    <button id="unselectAllMarkers">Unselect All</button>
+    <button id="selectAllMarkers">
+        style="
+            background-color:#99FFC2;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;">
+        Select All
+    </button>
+    <button id="unselectAllMarkers">
+    style="
+            background-color:#FF9999;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;">
+        Unselect All
+    </button>
     <br><br>
     `;
 
@@ -163,7 +183,7 @@ function updateTable() {
 
     <button id="exportCsv">
         style="
-                background-color:#2e7d32;
+                background-color:#99FFC2;
                 color:white;
                 border:none;
                 padding:10px 20px;
