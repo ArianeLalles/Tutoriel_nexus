@@ -21,17 +21,17 @@ CAL;foot;Posterior point of heel;bilateral;back;122;719
 FMH1;foot;Medial point on the head of 1st Metatarsus;bilateral;front;129;704
 FMH5;foot;Lateral point on the head of 5th Metatarsus;bilateral;front;107;695
 TT2;foot;Anterior point of 2nd toe;bilateral;front;108;711
-MC;leg;The most medial point on the border of the medial tibial condyle;bilateral;front;;
-LC;leg;The most lateral point on the border of the lateral tibial condyle;bilateral;front;;
-TT;leg;Tibial tuberosity;bilateral;front;;
-T8;torso;Processus Spinosus (spinal process) of the 8th thoracic vertebra;unilateral;back;;
-IJ;torso;Deepest point of Incisura Jugularis (suprasternal notch);unilateral;front;;
-PX;torso;Processus Xiphoideus (xiphoid process), most caudal point on the sternum;unilateral;front;;
-SC;clavicle;Most ventral point on the sternoclavicular joint;bilateral;front;;
+MC;leg;The most medial point on the border of the medial tibial condyle;bilateral;front;137;523
+LC;leg;The most lateral point on the border of the lateral tibial condyle;bilateral;front;109;523
+TT;leg;Tibial tuberosity;bilateral;front;123;538
+T8;torso;Processus Spinosus (spinal process) of the 8th thoracic vertebra;unilateral;back;146;195
+IJ;torso;Deepest point of Incisura Jugularis (suprasternal notch);unilateral;front;150;132
+PX;torso;Processus Xiphoideus (xiphoid process), most caudal point on the sternum;unilateral;front;150;209
+SC;clavicle;Most ventral point on the sternoclavicular joint;bilateral;front;142;131
 AC;clavicle;Most dorsal point on the acromioclavicular joint (shared with the scapula);bilateral;front;82;124
-TS;scapula;Trigonum Spinae Scapulae (root of the spine), the midpoint of the triangular surface on the medial border of the scapula in line with the scapular spine;bilateral;back;;
-AI;scapula;Angulus Inferior (inferior angle), most caudal point of the scapula;bilateral;back;;
-AA;scapula;Angulus Acromialis (acromial angle), most laterodorsal point of the scapula;bilateral;back;;
-PC;scapula;Most ventral point of processus coracoideus;bilateral;back;;
-EL;arm;Most caudal point on lateral epicondyle;bilateral;front;;
-EM;arm;Most caudal point on lateral epicondyle ;bilateral;front;;
+TS;scapula;Trigonum Spinae Scapulae (root of the spine), the midpoint of the triangular surface on the medial border of the scapula in line with the scapular spine;bilateral;back;113;156
+AI;scapula;Angulus Inferior (inferior angle), most caudal point of the scapula;bilateral;back;113;199
+AA;scapula;Angulus Acromialis (acromial angle), most laterodorsal point of the scapula;bilateral;back;76;152
+PC;scapula;Most ventral point of processus coracoideus;bilateral;front;76;128
+EL;arm;Most caudal point on lateral epicondyle;bilateral;front;46;259
+EM;arm;Most caudal point on lateral epicondyle ;bilateral;front;73;258
