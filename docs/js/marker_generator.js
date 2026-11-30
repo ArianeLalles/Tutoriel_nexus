@@ -478,7 +478,7 @@ function addMarker(
             x + 'px';
 
         label.style.top =
-            (y - 20) + 'px';
+            (y - 8) + 'px';
 
         label.style.transform =
             'translateX(-50%)';
