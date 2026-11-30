@@ -7,11 +7,13 @@ Promise.all([
 ]).then(([markersCsv, modelsCsv]) => {
 
     markers = Papa.parse(markersCsv, {
-        header: true
+        header: true,
+        delimiter: ";"
     }).data;
 
     models = Papa.parse(modelsCsv, {
-        header: true
+        header: true,
+        delimiter: ";"
     }).data;
 
     createModelSelector();
