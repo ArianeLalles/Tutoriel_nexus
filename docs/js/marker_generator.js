@@ -475,7 +475,7 @@ function addMarker(
             'absolute';
 
         label.style.left =
-            x + 'px';
+            (x - 10) + 'px';
 
         label.style.top =
             (y - 30) + 'px';
