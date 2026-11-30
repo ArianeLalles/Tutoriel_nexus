@@ -162,6 +162,14 @@ function updateTable() {
     <h3>Selected Markers</h3>
 
     <button id="exportCsv">
+        style="
+                background-color:#2e7d32;
+                color:white;
+                border:none;
+                padding:10px 20px;
+                border-radius:6px;
+                cursor:pointer;
+                font-weight:bold;">
         Export CSV
     </button>
 
