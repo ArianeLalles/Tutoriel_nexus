@@ -10,14 +10,14 @@ Ouvrir marche3_5 (ou n'importe quel enregistrement dynamique)
 
 ## 1. Faire apparaitre et labelliser les marqueurs
 
-Cliquer sur **reconstruct and label** (boules bleues).
+Cliquer sur <code>**reconstruct and label**<code> (boules bleues).
 <figure>
 <img src="images/Reconstruct_label.png" width="250">
 </figure>
 
 ## 2. Qualité des données et bouchage des trous
 
-Onglet **Quality**, on peut voir la qualité, marqueurs labelisés, les trous, … Survoler les bulles des marqueurs pour afficher les pourcentages de labellisation. 
+Onglet <code>**Quality**<code>, on peut voir la qualité, marqueurs labelisés, les trous, … Survoler les bulles des marqueurs pour afficher les pourcentages de labellisation. 
 <figure>
 <img src="images/Quality.png" width="800">
 </figure>
@@ -32,12 +32,12 @@ Clic droit + faire glisser la souris vers la droite pour zoomer sur le graphique
 <img src="images/gaps_full_screen.png" width="800">
 </figure>
 
-S’il y a un pic absurde, sélectionner la zone à effacer en déplaçant la barre bleue et les curseurs orange. Clic droit sur le marqueur et **delete range in trajectory**. 
+S’il y a un pic absurde, sélectionner la zone à effacer en déplaçant la barre bleue et les curseurs orange. Clic droit sur le marqueur et <code>**delete range in trajectory**<code>. 
 <figure>
 <img src="images/delete_range.png" width="450">
 </figure>
 
-Dans **Tools** > **label**, on peut voir la taille des trous. Et naviguer d’un trou à l’autre en cliquant sur **Prev** / **Next gap**. 
+Dans <code>**Tools** > **label**<code>, on peut voir la taille des trous. Et naviguer d’un trou à l’autre en cliquant sur <code>**Prev** / **Next gap**<code>. 
 <figure>
 <img src="images/Tools_label.png" width="450">
 <img src="images/prev_gap.png" width="450">
@@ -45,11 +45,11 @@ Dans **Tools** > **label**, on peut voir la taille des trous. Et naviguer d’un
 
 [Voir la vidéo YouTube pour plus d'informations](https://www.youtube.com/watch?v=KeM1K6PuanA)
 
-- Trous **<= 10 frames** : **spline fill** – dans maximum gap length indiquer 10. Cliquer sur all
+- Trous <code>**< 10 frames**<code> : <code>**spline fill**<code> – dans maximum gap length indiquer 10. Cliquer sur all
 
-- Trous **10-20 frames** : possible d’utiliser le spline fill. **Bien vérifier**, à faire trou par trou
+- Trous <code>**10-20 frames**<code> : possible d’utiliser le spline fill. **Bien vérifier**, à faire trou par trou
 
-- Trous **> 10 frames** : si c’est possible, privilégier le **Rigid body** + **pick sources** en sélectionnant 3 marqueurs sur le <span style="color:red">**même segment**</span>
+- Trous <code>**> 10 frames**<code> : si c’est possible, privilégier le <code>**Rigid body** + **pick sources**<code> en sélectionnant 3 marqueurs sur le <span style="color:red">**même segment**</span>
 
 <figure>
 <figcaption>

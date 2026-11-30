@@ -4,7 +4,7 @@
 
 ## 1. Choisir le VST
 
-Dans **Ressources**, **create a new subject from a labelling skeleton**. Choisir le template à utiliser.
+Dans <code>**Ressources**, **create a new subject from a labelling skeleton**<code>. Choisir le template à utiliser.
 
 <figure>
 <img src="images/use_vst.png" width="250">
@@ -12,7 +12,7 @@ Dans **Ressources**, **create a new subject from a labelling skeleton**. Choisir
 
 ## 2. Appliquer le modèle au nouveau sujet
 
-Dans **Tools** > **Pipeline** > **Current pipeline**, sélectionner **auto initialize labeling**. Clic droit + **run selected operation** à faire ligne par ligne
+Dans <code>**Tools** > **Pipeline** > **Current pipeline**<code>, sélectionner <code>**auto initialize labeling**<code>. Clic droit + <code>**run selected operation**<code> à faire ligne par ligne
 
 - Autolabel = labellisation automatique, <span style="color:red">**bien vérifier que les marqueurs sont ok après cette étape**</span>. Corriger manuellement si besoin
 
@@ -20,7 +20,7 @@ Dans **Tools** > **Pipeline** > **Current pipeline**, sélectionner **auto initi
 
 - Marker-only calibration
 
-Ajouter **Update skeleton parameters** pour que le modèle prenne en compte le nouveau sujet et s'améliore pour les suivants.
+Ajouter <code>**Update skeleton parameters**<code> pour que le modèle prenne en compte le nouveau sujet et s'améliore pour les suivants.
 
 
 <figure>
