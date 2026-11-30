@@ -11,7 +11,7 @@
 <div id="image-container" style="position:relative; display:inline-block;">
 
     <img id="bodyImage"
-         src="images/front_body.png"
+         src="images/front_model.png"
          width="600">
 
 </div>
