@@ -8,4 +8,14 @@
 
 <div id="results-table"></div>
 
+<div id="image-container" style="position:relative; display:inline-block;">
+
+    <img id="bodyImage"
+         src="images/front_body.png"
+         width="600">
+
+</div>
+
+<p id="coords"></p>
+
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>

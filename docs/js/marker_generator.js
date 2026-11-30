@@ -183,10 +183,10 @@ function updateTable() {
     let html = `
     <h3>Selected Markers</h3>
 
-    <button id="exportCsv">
-        style="
-                background-color:#99FFC2;
-                color:white;
+    <button id="exportCsv"
+            style="
+                background-color:#99CCFF;
+                color:black;
                 border:none;
                 padding:10px 20px;
                 border-radius:6px;
@@ -275,3 +275,35 @@ function exportSelectedMarkers() {
 
     link.click();
 }
+
+window.addEventListener('load', () => {
+
+    const img = document.getElementById('bodyImage');
+    const container = document.getElementById('image-container');
+
+    if (!img) return;
+
+    img.addEventListener('click', function(event) {
+
+        const rect = img.getBoundingClientRect();
+
+        const x = Math.round(event.clientX - rect.left);
+        const y = Math.round(event.clientY - rect.top);
+
+        document.getElementById('coords').innerText =
+            `X=${x} ; Y=${y}`;
+
+        const dot = document.createElement('div');
+
+        dot.style.position = 'absolute';
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        dot.style.width = '8px';
+        dot.style.height = '8px';
+        dot.style.backgroundColor = 'red';
+        dot.style.borderRadius = '50%';
+        dot.style.transform = 'translate(-50%, -50%)';
+
+        container.appendChild(dot);
+    });
+});
