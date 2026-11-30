@@ -23,7 +23,7 @@ function createModelSelector() {
 
     const modelNames = [...new Set(models.map(m => m.Model))];
 
-    let html = '<label>Model:</label> ';
+    let html = '<label><b>Model :</b></label> ';
     html += '<select id="modelSelect">';
 
     modelNames.forEach(model => {
@@ -33,4 +33,138 @@ function createModelSelector() {
     html += '</select>';
 
     document.getElementById('model-selection').innerHTML = html;
+
+    const select = document.getElementById('modelSelect');
+
+    createSegmentSelector(select.value);
+
+    select.addEventListener('change', () => {
+        createSegmentSelector(select.value);
+    });
+}
+
+function createSegmentSelector(selectedModel) {
+
+    const markerNames = models
+        .filter(row => row.Model === selectedModel)
+        .map(row => row.Marker);
+
+    const segments = [...new Set(
+        markers
+            .filter(marker => markerNames.includes(marker.Name))
+            .map(marker => marker.Segment)
+    )];
+
+    let html = '<h3>Segments</h3>';
+
+    segments.forEach(segment => {
+
+        html += `
+        <label>
+            <input type="checkbox"
+                   value="${segment}"
+                   checked>
+            ${segment}
+        </label><br>
+        `;
+    });
+
+    document.getElementById('segment-selection').innerHTML = html;
+
+    document
+        .querySelectorAll('#segment-selection input')
+        .forEach(cb => {
+            cb.addEventListener('change', () => {
+                createMarkerSelector(selectedModel);
+            });
+        });
+
+    createMarkerSelector(selectedModel);
+}
+
+function createMarkerSelector(selectedModel) {
+
+    const selectedSegments = Array.from(
+        document.querySelectorAll('#segment-selection input:checked')
+    ).map(cb => cb.value);
+
+    const markerNames = models
+        .filter(row => row.Model === selectedModel)
+        .map(row => row.Marker);
+
+    const filteredMarkers = markers.filter(marker =>
+        markerNames.includes(marker.Name) &&
+        selectedSegments.includes(marker.Segment)
+    );
+
+    let html = '<h3>Markers</h3>';
+
+    filteredMarkers.forEach(marker => {
+
+        html += `
+        <label>
+            <input type="checkbox"
+                   class="marker-checkbox"
+                   value="${marker.Name}">
+            ${marker.Name}
+        </label><br>
+        `;
+    });
+
+    document.getElementById('marker-selection').innerHTML = html;
+
+    document
+        .querySelectorAll('.marker-checkbox')
+        .forEach(cb => {
+            cb.addEventListener('change', updateTable);
+        });
+
+    updateTable();
+}
+
+function updateTable() {
+
+    const selectedMarkerNames = Array.from(
+        document.querySelectorAll('.marker-checkbox:checked')
+    ).map(cb => cb.value);
+
+    const selectedMarkers = markers.filter(marker =>
+        selectedMarkerNames.includes(marker.Name)
+    );
+
+    let html = `
+    <h3>Selected Markers</h3>
+
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Segment</th>
+                <th>Location</th>
+                <th>Side</th>
+                <th>Body View</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+
+    selectedMarkers.forEach(marker => {
+
+        html += `
+        <tr>
+            <td>${marker.Name}</td>
+            <td>${marker.Segment}</td>
+            <td>${marker.Location}</td>
+            <td>${marker.Side}</td>
+            <td>${marker.BodyView}</td>
+        </tr>
+        `;
+    });
+
+    html += `
+        </tbody>
+    </table>
+    `;
+
+    document.getElementById('results-table').innerHTML = html;
 }
