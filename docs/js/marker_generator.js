@@ -97,7 +97,14 @@ function createMarkerSelector(selectedModel) {
         selectedSegments.includes(marker.Segment)
     );
 
-    let html = '<h3>Markers</h3>';
+    let html = `
+    <h3>Markers</h3>
+
+    <button id="selectAllMarkers">Select All</button>
+    <button id="unselectAllMarkers">Unselect All</button>
+    <br><br>
+    `;
+
 
     filteredMarkers.forEach(marker => {
 
@@ -112,6 +119,25 @@ function createMarkerSelector(selectedModel) {
     });
 
     document.getElementById('marker-selection').innerHTML = html;
+
+    document.getElementById('selectAllMarkers').addEventListener('click', () => {
+
+        document
+            .querySelectorAll('.marker-checkbox')
+            .forEach(cb => cb.checked = true);
+
+        updateTable();
+    });
+
+    document.getElementById('unselectAllMarkers').addEventListener('click', () => {
+
+        document
+            .querySelectorAll('.marker-checkbox')
+            .forEach(cb => cb.checked = false);
+
+        updateTable();
+    });
+
 
     document
         .querySelectorAll('.marker-checkbox')
@@ -134,6 +160,12 @@ function updateTable() {
 
     let html = `
     <h3>Selected Markers</h3>
+
+    <button id="exportCsv">
+        Export CSV
+    </button>
+
+    <br><br>
 
     <table border="1" cellpadding="5">
         <thead>
@@ -167,4 +199,49 @@ function updateTable() {
     `;
 
     document.getElementById('results-table').innerHTML = html;
+
+    const exportButton = document.getElementById('exportCsv');
+
+    if (exportButton) {
+
+        exportButton.addEventListener('click', exportSelectedMarkers);
+    }
+}
+
+function exportSelectedMarkers() {
+
+    const selectedMarkerNames = Array.from(
+        document.querySelectorAll('.marker-checkbox:checked')
+    ).map(cb => cb.value);
+
+    const selectedMarkers = markers.filter(marker =>
+        selectedMarkerNames.includes(marker.Name)
+    );
+
+    let csv =
+        "Name;Segment;Location;Side;BodyView\n";
+
+    selectedMarkers.forEach(marker => {
+
+        csv += [
+            marker.Name,
+            marker.Segment,
+            marker.Location,
+            marker.Side,
+            marker.BodyView
+        ].join(";") + "\n";
+    });
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "selected_markers.csv";
+
+    link.click();
 }
