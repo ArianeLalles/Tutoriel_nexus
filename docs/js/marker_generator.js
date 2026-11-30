@@ -384,25 +384,47 @@ function drawSelectedMarkers() {
             ? backContainer
             : frontContainer;
 
+        let labelName = marker.Name;
+
+        if (marker.Side === 'bilateral') {
+
+            if (marker.BodyView === 'front') {
+                labelName = 'R' + marker.Name;
+            }
+            else {
+                labelName = 'L' + marker.Name;
+            }
+        }
+
         addMarker(
             container,
             img,
             x,
             y,
-            marker.Name
+            labelName
         );
 
         if (marker.Side === 'bilateral') {
 
             const mirrorX = img.width - x;
 
+            let mirrorLabel;
+
+            if (marker.BodyView === 'front') {
+                mirrorLabel = 'L' + marker.Name;
+            }
+            else {
+                mirrorLabel = 'R' + marker.Name;
+            }
+
             addMarker(
                 container,
                 img,
                 mirrorX,
                 y,
-                marker.Name
+                mirrorLabel
             );
+
         }
     });
 }
@@ -453,10 +475,13 @@ function addMarker(
             'absolute';
 
         label.style.left =
-            (x + 12) + 'px';
+            x + 'px';
 
         label.style.top =
-            (y - 8) + 'px';
+            (y - 20) + 'px';
+
+        label.style.transform =
+            'translateX(-50%)';
 
         label.style.fontSize =
             '12px';
