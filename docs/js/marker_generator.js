@@ -47,7 +47,7 @@ function createSegmentSelector(selectedModel) {
 
     const markerNames = models
         .filter(row => row.Model === selectedModel)
-        .map(row => row.Marker);
+        .map(row => row.Name);
 
     const segments = [...new Set(
         markers
@@ -90,7 +90,7 @@ function createMarkerSelector(selectedModel) {
 
     const markerNames = models
         .filter(row => row.Model === selectedModel)
-        .map(row => row.Marker);
+        .map(row => row.Name);
 
     const filteredMarkers = markers.filter(marker =>
         markerNames.includes(marker.Name) &&
