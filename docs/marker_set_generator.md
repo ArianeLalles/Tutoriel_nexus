@@ -1,42 +1,31 @@
 # Marker Set Generator
 
-<div style="display:flex; gap:30px; align-items:flex-start;">
+<div id="model-selection"></div>
 
-    <div style="min-width:300px;">
+<div id="segment-selection"></div>
 
-        <div id="model-selection"></div>
+<div id="marker-selection"></div>
 
-        <div id="segment-selection"></div>
+<div id="figure-container">
 
-        <div id="marker-selection"></div>
+    <div style="display:flex; gap:30px;">
 
-    </div>
+        <div id="front-container"
+             style="position:relative;">
 
-    <div>
+            <img id="frontImage"
+                 src="images/front_model.png"
+                 width="300">
 
-        <div id="figure-container">
+        </div>
 
-            <div style="display:flex; gap:20px;">
+        <div id="back-container"
+             style="position:relative;">
 
-                <div id="front-container"
-                    style="position:relative;">
+            <img id="backImage"
+                 src="images/back_model.png"
+                 width="300">
 
-                    <img id="frontImage"
-                        src="images/front_model.png"
-                        width="300">
-
-                </div>
-
-                <div id="back-container"
-                    style="position:relative;">
-
-                    <img id="backImage"
-                        src="images/back_model.png"
-                        width="300">
-
-                </div>
-
-            </div>
         </div>
 
     </div>
