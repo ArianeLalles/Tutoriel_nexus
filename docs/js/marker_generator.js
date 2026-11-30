@@ -1,5 +1,6 @@
 let markers = [];
 let models = [];
+let showLabels = true;
 
 Promise.all([
     fetch('markers.csv').then(r => r.text()),
@@ -124,6 +125,18 @@ function createMarkerSelector(selectedModel) {
         Unselect All
     </button>
 
+    <button id="toggleLabels"
+        style="
+            background-color:#FFFFFF;
+            color:black;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;">
+        Hide Labels
+    </button>
+
     <br><br>
     `;
 
@@ -159,6 +172,17 @@ function createMarkerSelector(selectedModel) {
 
         updateTable();
     });
+
+    document.getElementById('toggleLabels').addEventListener('click', () => {
+
+        showLabels = !showLabels;
+
+        document.getElementById('toggleLabels').textContent =
+            showLabels ? 'Hide Labels' : 'Show Labels';
+
+        drawSelectedMarkers();
+    });
+
 
 
     document
@@ -236,6 +260,8 @@ function updateTable() {
 
         exportButton.addEventListener('click', exportSelectedMarkers);
     }
+
+    drawSelectedMarkers();
 }
 
 function exportSelectedMarkers() {
@@ -307,8 +333,8 @@ window.addEventListener('load', () => {
             dot.style.left = (rect.left - container.getBoundingClientRect().left + x) + 'px';
             dot.style.top = (rect.top - container.getBoundingClientRect().top + y) + 'px';
 
-            dot.style.width = '8px';
-            dot.style.height = '8px';
+            dot.style.width = '14px';
+            dot.style.height = '14px';
             dot.style.backgroundColor = 'red';
             dot.style.borderRadius = '50%';
             dot.style.transform = 'translate(-50%, -50%)';
@@ -319,3 +345,131 @@ window.addEventListener('load', () => {
     });
 
 });
+
+function drawSelectedMarkers() {
+
+    const frontContainer =
+        document.getElementById('front-container');
+
+    const backContainer =
+        document.getElementById('back-container');
+
+    document
+        .querySelectorAll('.generated-marker')
+        .forEach(e => e.remove());
+
+    const selectedMarkerNames = Array.from(
+        document.querySelectorAll('.marker-checkbox:checked')
+    ).map(cb => cb.value);
+
+    const selectedMarkers = markers.filter(marker =>
+        selectedMarkerNames.includes(marker.Name)
+    );
+
+    selectedMarkers.forEach(marker => {
+
+        const x = parseFloat(marker.X);
+        const y = parseFloat(marker.Y);
+
+        if (isNaN(x) || isNaN(y))
+            return;
+
+        const img =
+            marker.BodyView === 'back'
+            ? document.getElementById('backImage')
+            : document.getElementById('frontImage');
+
+        const container =
+            marker.BodyView === 'back'
+            ? backContainer
+            : frontContainer;
+
+        addMarker(
+            container,
+            img,
+            x,
+            y,
+            marker.Name
+        );
+
+        if (marker.Side === 'bilateral') {
+
+            const mirrorX = img.width - x;
+
+            addMarker(
+                container,
+                img,
+                mirrorX,
+                y,
+                marker.Name
+            );
+        }
+    });
+}
+
+function addMarker(
+    container,
+    img,
+    x,
+    y,
+    markerName
+) {
+
+    const dot = document.createElement('div');
+
+    dot.className = 'generated-marker';
+
+    dot.style.position = 'absolute';
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+
+    dot.style.width = '16px';
+    dot.style.height = '16px';
+
+    dot.style.backgroundColor = 'red';
+
+    dot.style.border =
+        '2px solid white';
+
+    dot.style.borderRadius = '50%';
+
+    dot.style.transform =
+        'translate(-50%, -50%)';
+
+    container.appendChild(dot);
+
+    if (showLabels) {
+
+        const label =
+            document.createElement('div');
+
+        label.className =
+            'generated-marker';
+
+        label.innerText =
+            markerName;
+
+        label.style.position =
+            'absolute';
+
+        label.style.left =
+            (x + 12) + 'px';
+
+        label.style.top =
+            (y - 8) + 'px';
+
+        label.style.fontSize =
+            '12px';
+
+        label.style.fontWeight =
+            'bold';
+
+        label.style.backgroundColor =
+            'white';
+
+        label.style.padding =
+            '2px';
+
+        container.appendChild(label);
+    }
+}

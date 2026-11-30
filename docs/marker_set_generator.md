@@ -8,15 +8,25 @@
 
 <div id="results-table"></div>
 
-<div id="image-container" style="position:relative; display:inline-block;">
+<div style="display:flex; gap:30px;">
 
-    <img id="frontImage"
-         src="images/front_model.png"
-         width="300">
+    <div id="front-container"
+         style="position:relative;">
 
-    <img id="backImage"
-         src="images/back_model.png"
-         width="300">
+        <img id="frontImage"
+             src="images/front_model.png"
+             width="300">
+
+    </div>
+
+    <div id="back-container"
+         style="position:relative;">
+
+        <img id="backImage"
+             src="images/back_model.png"
+             width="300">
+
+    </div>
 
 </div>
 
