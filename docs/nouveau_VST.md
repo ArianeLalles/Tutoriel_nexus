@@ -6,7 +6,7 @@
 
 Ouvrir l’acquisition Static
 
-Dans le panneau <code>**Resources**<code>, onglet <code>**Subjects**<code>, sélectionner <code>**Create a blank subject**<code>. Entrer le nom du futur Template (*Pour les projets validés CPP, entrer le nom de l'étude*).
+Dans le panneau <span translate="no">**Resources**</span>, onglet <code>**Subjects**<code>, sélectionner <code>**Create a blank subject**<code>. Entrer le nom du futur Template (*Pour les projets validés CPP, entrer le nom de l'étude*).
 
 <img src="images/Etape_1_creation_VST.png" width="800">
 
