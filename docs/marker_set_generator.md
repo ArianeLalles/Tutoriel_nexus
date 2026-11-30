@@ -10,11 +10,11 @@
 
 <div id="image-container" style="position:relative; display:inline-block;">
 
-    <img id="bodyImage"
+    <img id="frontImage"
          src="images/front_model.png"
          width="300">
 
-    <img id="bodyImage"
+    <img id="backImage"
          src="images/back_model.png"
          width="300">
 

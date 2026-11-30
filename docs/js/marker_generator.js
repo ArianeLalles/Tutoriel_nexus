@@ -278,32 +278,44 @@ function exportSelectedMarkers() {
 
 window.addEventListener('load', () => {
 
-    const img = document.getElementById('bodyImage');
     const container = document.getElementById('image-container');
 
-    if (!img) return;
+    const images = [
+        document.getElementById('frontImage'),
+        document.getElementById('backImage')
+    ];
 
-    img.addEventListener('click', function(event) {
+    images.forEach(img => {
 
-        const rect = img.getBoundingClientRect();
+        if (!img) return;
 
-        const x = Math.round(event.clientX - rect.left);
-        const y = Math.round(event.clientY - rect.top);
+        img.addEventListener('click', function(event) {
 
-        document.getElementById('coords').innerText =
-            `X=${x} ; Y=${y}`;
+            const rect = img.getBoundingClientRect();
 
-        const dot = document.createElement('div');
+            const x = Math.round(event.clientX - rect.left);
+            const y = Math.round(event.clientY - rect.top);
 
-        dot.style.position = 'absolute';
-        dot.style.left = x + 'px';
-        dot.style.top = y + 'px';
-        dot.style.width = '8px';
-        dot.style.height = '8px';
-        dot.style.backgroundColor = 'red';
-        dot.style.borderRadius = '50%';
-        dot.style.transform = 'translate(-50%, -50%)';
+            document.getElementById('coords').innerText =
+                `${img.id} : X=${x} ; Y=${y}`;
 
-        container.appendChild(dot);
+            console.log(`${img.id} : X=${x}; Y=${y}`);
+
+            const dot = document.createElement('div');
+
+            dot.style.position = 'absolute';
+            dot.style.left = (rect.left - container.getBoundingClientRect().left + x) + 'px';
+            dot.style.top = (rect.top - container.getBoundingClientRect().top + y) + 'px';
+
+            dot.style.width = '8px';
+            dot.style.height = '8px';
+            dot.style.backgroundColor = 'red';
+            dot.style.borderRadius = '50%';
+            dot.style.transform = 'translate(-50%, -50%)';
+
+            container.appendChild(dot);
+        });
+
     });
+
 });
