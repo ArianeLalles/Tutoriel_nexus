@@ -12,7 +12,11 @@
 
     <img id="bodyImage"
          src="images/front_model.png"
-         width="600">
+         width="300">
+
+    <img id="bodyImage"
+         src="images/back_model.png"
+         width="300">
 
 </div>
 
