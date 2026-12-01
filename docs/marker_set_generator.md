@@ -19,6 +19,9 @@
 <div id="marker-selection"></div>
 
 <div id="figure-container">
+    style="
+            padding:50px;
+            background:white;">
 
     <div style="display:flex; gap:30px;">
 
