@@ -158,6 +158,18 @@ function createMarkerSelector(selectedModel) {
         Unselect All
     </button>
 
+    <button id="renameSelectedMarker"
+        style="
+            background-color:#FFE599;
+            color:black;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;">
+        Rename Marker
+    </button>
+
     <button id="toggleLabels"
         style="
             background-color:#FFFFFF;
@@ -188,7 +200,7 @@ function createMarkerSelector(selectedModel) {
     html += `
     <div style="
         column-count:3;
-        column-gap:40px;
+        column-gap:30px;
     ">
     `;
 
@@ -201,12 +213,6 @@ function createMarkerSelector(selectedModel) {
                 value="${marker.Name}">
             ${customNames[marker.Name] || marker.Name}
         </label>
-
-        <input type="text"
-            class="rename-marker"
-            data-marker="${marker.Name}"
-            value="${customNames[marker.Name] || ''}"
-            placeholder="Edit">
         <br>
         `;
     });
@@ -248,41 +254,41 @@ function createMarkerSelector(selectedModel) {
     document.getElementById('exportFigure')
     .addEventListener('click', exportFigure);
 
+    document.getElementById('renameSelectedMarker')
+        .addEventListener('click', () => {
+            const selected = Array.from(
+                document.querySelectorAll(
+                    '.marker-checkbox:checked'
+                )
+            );
+            if (selected.length !== 1) {
+                alert(
+                    'Select exactly one marker.'
+                );
+                return;
+            }
+            const markerName =
+                selected[0].value;
+            const newName =
+                prompt(
+                    'New marker name:',
+                    customNames[markerName] || markerName
+                );
+            if (newName === null)
+                return;
+            if (newName.trim() === '') {
+                delete customNames[markerName];
+            } else {
+                customNames[markerName] =
+                    newName.trim();
+            }
+            updateTable();
+        });
+
     document
         .querySelectorAll('.marker-checkbox')
         .forEach(cb => {
             cb.addEventListener('change', updateTable);
-        });
-
-    
-    document
-        .querySelectorAll('.rename-marker')
-        .forEach(input => {
-
-            input.addEventListener('input', e => {
-
-                const originalName =
-                    e.target.dataset.marker;
-
-                const newName =
-                    e.target.value.trim();
-
-                if (newName === '') {
-
-                    delete customNames[originalName];
-
-                } else {
-
-                    customNames[originalName] = newName;
-
-                }
-
-                createMarkerSelector(
-                    document.getElementById('modelSelect').value
-                );
-
-            });
-
         });
 
     updateTable();
