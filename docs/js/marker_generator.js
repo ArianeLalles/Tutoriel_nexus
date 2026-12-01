@@ -25,7 +25,7 @@ Promise.all([
 
 function createModelSelector() {
 
-    const modelNames = ["Manual",...new Set(models.map(m => m.Model))];
+    const modelNames = [...new Set(models.map(m => m.Model)),"Manual"];
 
     let html = '<label><b>Model :</b></label> ';
     html += '<select id="modelSelect">';
@@ -65,7 +65,15 @@ function createSegmentSelector(selectedModel) {
             .map(marker => marker.Segment)
     )];
 
-    let html = '<h3>Segments</h3>';
+    let html = `
+    <h3>Segments</h3>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap:5px 15px;
+    ">
+    `;
 
     segments.forEach(segment => {
 
@@ -78,6 +86,10 @@ function createSegmentSelector(selectedModel) {
         </label><br>
         `;
     });
+
+    html += `
+    </div>
+    `;
 
     document.getElementById('segment-selection').innerHTML = html;
 
@@ -169,8 +181,9 @@ function createMarkerSelector(selectedModel) {
 
     html += `
     <div style="
-        column-count:3;
-        column-gap:30px;
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap:5px 15px;
     ">
     `;
 
@@ -188,7 +201,7 @@ function createMarkerSelector(selectedModel) {
             class="rename-marker"
             data-marker="${marker.Name}"
             value="${customNames[marker.Name] || ''}"
-            placeholder="Rename">
+            placeholder="Edit">
         <br>
         `;
     });
