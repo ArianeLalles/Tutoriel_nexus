@@ -7,6 +7,11 @@
 - [Dumas - Original paper](https://www.sciencedirect.com/science/article/abs/pii/S0021929006000728?via%3Dihub)
 - [Dumas - Corrigendum](https://www.sciencedirect.com/science/article/pii/S0021929006002740)
 
+
+## Model builder
+
+<span style="color:red">Bien lire les références au préalable, les points présentés concernent ceux où les marqueurs sont positionnés</span>
+
 <div id="model-selection"></div>
 
 <div id="segment-selection"></div>

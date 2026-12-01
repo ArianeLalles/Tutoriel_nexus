@@ -1,6 +1,7 @@
 let markers = [];
 let models = [];
 let showLabels = true;
+let customNames = {};
 
 Promise.all([
     fetch('markers.csv').then(r => r.text()),
@@ -22,7 +23,7 @@ Promise.all([
 
 function createModelSelector() {
 
-    const modelNames = [...new Set(models.map(m => m.Model))];
+    const modelNames = ["Manual",...new Set(models.map(m => m.Model))];
 
     let html = '<label><b>Model :</b></label> ';
     html += '<select id="modelSelect">';
@@ -46,9 +47,15 @@ function createModelSelector() {
 
 function createSegmentSelector(selectedModel) {
 
-    const markerNames = models
-        .filter(row => row.Model === selectedModel)
-        .map(row => row.Name);
+    let markerNames;
+    if (selectedModel === 'Manual') {
+        markerNames = markers.map(m => m.Name);
+    }
+    else {
+        markerNames = models
+            .filter(row => row.Model === selectedModel)
+            .map(row => row.Name);
+    }
 
     const segments = [...new Set(
         markers
@@ -89,9 +96,15 @@ function createMarkerSelector(selectedModel) {
         document.querySelectorAll('#segment-selection input:checked')
     ).map(cb => cb.value);
 
-    const markerNames = models
-        .filter(row => row.Model === selectedModel)
-        .map(row => row.Name);
+    let markerNames;
+    if (selectedModel === 'Manual') {
+        markerNames = markers.map(m => m.Name);
+    }
+    else {
+        markerNames = models
+            .filter(row => row.Model === selectedModel)
+            .map(row => row.Name);
+    }
 
     const filteredMarkers = markers.filter(marker =>
         markerNames.includes(marker.Name) &&
@@ -217,8 +230,20 @@ function updateTable() {
         selectedMarkerNames.includes(marker.Name)
     );
 
+    const nbSegments =
+    new Set(
+        selectedMarkers.map(
+            marker => marker.Segment
+        )
+    ).size;
+
+    const nbMarkers = selectedMarkers.length;
+
     let html = `
     <h3>Selected Markers</h3>
+
+    <p><b>Total markers:</b> ${nbMarkers}</p>
+    <p><b>Total segments:</b> ${nbSegments}</p>
 
     <button id="exportCsv"
             style="
@@ -397,16 +422,21 @@ function drawSelectedMarkers() {
             ? backContainer
             : frontContainer;
 
-        let labelName = marker.Name;
+        let labelName;
+        
+        const displayName = customNames[marker.Name] || marker.Name;
 
         if (marker.Side === 'bilateral') {
 
             if (marker.BodyView === 'front') {
-                labelName = 'R' + marker.Name;
+                labelName = 'R' + displayName;
             }
             else {
-                labelName = 'L' + marker.Name;
+                labelName = 'L' + displayName;
             }
+        }
+        else {
+            labelName = displayName;
         }
 
         addMarker(
@@ -421,13 +451,15 @@ function drawSelectedMarkers() {
 
             const mirrorX = img.width - x;
 
+            const displayName = customNames[marker.Name] || marker.Name;
+
             let mirrorLabel;
 
             if (marker.BodyView === 'front') {
-                mirrorLabel = 'L' + marker.Name;
+                mirrorLabel = 'L' + displayName;
             }
             else {
-                mirrorLabel = 'R' + marker.Name;
+                mirrorLabel = 'R' + displayName;
             }
 
             addMarker(
