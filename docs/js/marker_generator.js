@@ -77,7 +77,7 @@ function createSegmentSelector(selectedModel) {
 
     <div style="
         column-count:4;
-        column-gap:20px;
+        column-gap:10px;
     ">
     `;
 
@@ -188,7 +188,7 @@ function createMarkerSelector(selectedModel) {
     html += `
     <div style="
         column-count:3;
-        column-gap:20px;
+        column-gap:40px;
     ">
     `;
 
