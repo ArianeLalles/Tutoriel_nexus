@@ -167,6 +167,12 @@ function createMarkerSelector(selectedModel) {
     <br><br>
     `;
 
+    html += `
+    <div style="
+        column-count:3;
+        column-gap:30px;
+    ">
+    `;
 
     filteredMarkers.forEach(marker => {
 
@@ -186,6 +192,10 @@ function createMarkerSelector(selectedModel) {
         <br>
         `;
     });
+
+    html += `
+    </div>
+    `;
 
     document.getElementById('marker-selection').innerHTML = html;
 

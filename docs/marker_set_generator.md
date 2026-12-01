@@ -12,6 +12,10 @@
 
 <span style="color:red">Bien lire les références au préalable, les points présentés concernent ceux où les marqueurs sont positionnés</span>
 
+- *Il est possible de renommer les marqueurs grâce au bouton rename - cliquer pour ajouter chaque lettre*
+
+- *Il est possible d'ajouter des marker supplémentaires - cliquer sur la figure à l'emplacement du marqueur - nommage auto M1 à Mx, en bleu*
+
 <div id="model-selection"></div>
 
 <div id="segment-selection"></div>
