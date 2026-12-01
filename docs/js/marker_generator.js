@@ -126,10 +126,13 @@ function createMarkerSelector(selectedModel) {
             .map(row => row.Name);
     }
 
-    const filteredMarkers = markers.filter(marker =>
-        markerNames.includes(marker.Name) &&
-        selectedSegments.includes(marker.Segment)
-    );
+    const filteredMarkers = [
+        ...markers.filter(marker =>
+            markerNames.includes(marker.Name) &&
+            selectedSegments.includes(marker.Segment)
+        ),
+        ...customMarkers
+    ];
 
     let html = `
     <h3>Markers</h3>
@@ -282,7 +285,9 @@ function createMarkerSelector(selectedModel) {
                 customNames[markerName] =
                     newName.trim();
             }
-            updateTable();
+            createMarkerSelector(
+                document.getElementById('modelSelect').value
+            );
         });
 
     document
