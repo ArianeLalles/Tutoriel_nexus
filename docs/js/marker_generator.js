@@ -2,6 +2,8 @@ let markers = [];
 let models = [];
 let showLabels = true;
 let customNames = {};
+let customMarkers = [];
+let customMarkerCounter = 1;
 
 Promise.all([
     fetch('markers.csv').then(r => r.text()),
@@ -268,6 +270,11 @@ function updateTable() {
         selectedMarkerNames.includes(marker.Name)
     );
 
+    const allMarkers = [
+            ...selectedMarkers,
+            ...customMarkers
+    ];
+
     const nbSegments =
     new Set(
         selectedMarkers.map(
@@ -275,7 +282,7 @@ function updateTable() {
         )
     ).size;
 
-    const nbMarkers = selectedMarkers.reduce((count, marker) => {
+    const nbMarkers = allMarkers.reduce((count, marker) => {
         if (marker.Side === 'bilateral') {
             return count + 2;
         }
@@ -315,7 +322,7 @@ function updateTable() {
         <tbody>
     `;
 
-    selectedMarkers.forEach(marker => {
+    allMarkers.forEach(marker => {
 
         html += `
         <tr>
@@ -358,7 +365,12 @@ function exportSelectedMarkers() {
     let csv =
         "Name;Segment;Location;Side;BodyView\n";
 
-    selectedMarkers.forEach(marker => {
+    const exportedMarkers = [
+        ...selectedMarkers,
+        ...customMarkers
+    ];
+
+    exportedMarkers.forEach(marker => {
 
         csv += [
             customNames[marker.Name] || marker.Name,
@@ -402,6 +414,23 @@ window.addEventListener('load', () => {
 
             const x = Math.round(event.clientX - rect.left);
             const y = Math.round(event.clientY - rect.top);
+
+            const newMarkerName = "M" + customMarkerCounter++;
+            customMarkers.push({
+                Name: newMarkerName,
+                Segment: "manual",
+                Location: "User created",
+                Side: "unilateral",
+                BodyView:
+                    img.id === "frontImage"
+                        ? "front"
+                        : "back",
+                X: x,
+                Y: y,
+                IsManual: true
+            });
+
+            updateTable();
 
             document.getElementById('coords').innerText =
                 `${img.id} : X=${x} ; Y=${y}`;
@@ -447,7 +476,12 @@ function drawSelectedMarkers() {
         selectedMarkerNames.includes(marker.Name)
     );
 
-    selectedMarkers.forEach(marker => {
+    const allMarkers = [
+        ...selectedMarkers,
+        ...customMarkers
+    ];
+
+    allMarkers.forEach(marker => {
 
         const x = parseFloat(marker.X);
         const y = parseFloat(marker.Y);
@@ -487,7 +521,8 @@ function drawSelectedMarkers() {
             img,
             x,
             y,
-            labelName
+            labelName,
+            marker.IsManual
         );
 
         if (marker.Side === 'bilateral') {
@@ -522,7 +557,8 @@ function addMarker(
     img,
     x,
     y,
-    markerName
+    markerName,
+    isManual = false
 ) {
 
     const dot = document.createElement('div');
@@ -536,7 +572,7 @@ function addMarker(
     dot.style.width = '16px';
     dot.style.height = '16px';
 
-    dot.style.backgroundColor = 'red';
+    dot.style.backgroundColor = isManual ? 'blue' : 'red';
 
     dot.style.border =
         '2px solid white';
