@@ -25,7 +25,7 @@ Promise.all([
 
 function createModelSelector() {
 
-    const modelNames = [...new Set(models.map(m => m.Model)),"Manual"];
+    const modelNames = [Set(models.map(m => m.Model)),"Manual"];
 
     let html = '<label><b>Model :</b></label> ';
     html += '<select id="modelSelect">';
@@ -69,9 +69,8 @@ function createSegmentSelector(selectedModel) {
     <h3>Segments</h3>
 
     <div style="
-        display:grid;
-        grid-template-columns:repeat(3, 1fr);
-        gap:5px 15px;
+        column-count:3;
+        column-gap:30px;
     ">
     `;
 
@@ -181,9 +180,8 @@ function createMarkerSelector(selectedModel) {
 
     html += `
     <div style="
-        display:grid;
-        grid-template-columns:repeat(3, 1fr);
-        gap:5px 15px;
+        column-count:3;
+        column-gap:30px;
     ">
     `;
 
