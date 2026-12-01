@@ -25,7 +25,14 @@ Promise.all([
 
 function createModelSelector() {
 
-    const modelNames = [Set(models.map(m => m.Model)),"Manual"];
+    const modelNames = [
+        ...new Set(
+            models
+                .map(m => m.Model)
+                .filter(m => m && m.trim() !== "")
+        ),
+        "Manual"
+    ];
 
     let html = '<label><b>Model :</b></label> ';
     html += '<select id="modelSelect">';
