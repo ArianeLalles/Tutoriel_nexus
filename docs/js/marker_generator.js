@@ -171,10 +171,17 @@ function createMarkerSelector(selectedModel) {
         html += `
         <label>
             <input type="checkbox"
-                   class="marker-checkbox"
-                   value="${marker.Name}">
-            ${marker.Name}
-        </label><br>
+                class="marker-checkbox"
+                value="${marker.Name}">
+            ${customNames[marker.Name] || marker.Name}
+        </label>
+
+        <input type="text"
+            class="rename-marker"
+            data-marker="${marker.Name}"
+            value="${customNames[marker.Name] || ''}"
+            placeholder="Rename">
+        <br>
         `;
     });
 
@@ -217,6 +224,37 @@ function createMarkerSelector(selectedModel) {
             cb.addEventListener('change', updateTable);
         });
 
+    
+    document
+        .querySelectorAll('.rename-marker')
+        .forEach(input => {
+
+            input.addEventListener('input', e => {
+
+                const originalName =
+                    e.target.dataset.marker;
+
+                const newName =
+                    e.target.value.trim();
+
+                if (newName === '') {
+
+                    delete customNames[originalName];
+
+                } else {
+
+                    customNames[originalName] = newName;
+
+                }
+
+                createMarkerSelector(
+                    document.getElementById('modelSelect').value
+                );
+
+            });
+
+        });
+
     updateTable();
 }
 
@@ -237,7 +275,12 @@ function updateTable() {
         )
     ).size;
 
-    const nbMarkers = selectedMarkers.length;
+    const nbMarkers = selectedMarkers.reduce((count, marker) => {
+        if (marker.Side === 'bilateral') {
+            return count + 2;
+        }
+        return count + 1;
+    }, 0);
 
     let html = `
     <h3>Selected Markers</h3>
@@ -276,7 +319,7 @@ function updateTable() {
 
         html += `
         <tr>
-            <td>${marker.Name}</td>
+            <td>${customNames[marker.Name] || marker.Name}</td>
             <td>${marker.Segment}</td>
             <td>${marker.Location}</td>
             <td>${marker.Side}</td>
@@ -318,7 +361,7 @@ function exportSelectedMarkers() {
     selectedMarkers.forEach(marker => {
 
         csv += [
-            marker.Name,
+            customNames[marker.Name] || marker.Name,
             marker.Segment,
             marker.Location,
             marker.Side,

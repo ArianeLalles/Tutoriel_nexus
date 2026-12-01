@@ -10,20 +10,20 @@ MHE;arm;Most medial point on the medial epicondyle of humerus;bilateral;front;73
 LHE;arm;Most lateral point on the lateral epicondyle of humerus;bilateral;front;46;259
 RS;forearm;Most distal point of radius, Most caudal-lateral point on the radial styloid;bilateral;front;25;357
 US;forearm;Most distal point of ulna, Most caudal-medial point on the ulnar styloid;bilateral;front;44;359
-HM2;hand;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;19;395
+MH2;hand;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;19;395
 MH5;hand;Medial prominent point on the medial surface of 5th metacarpal;bilateral;front;46;400
 LFE;thigh;Most lateral point on the lateral epicondyle of femur;bilateral;front;103;507
 MFE;thigh;Most medial point on the medial epicondyle of femur;bilateral;front;135;506
-FH;leg;Superior point of the fibula;bilateral;front;105;533
+FH;shank;Superior point of the fibula;bilateral;front;105;533
 MM;foot;Most distal point on the medial side of tibia, Tip of medial malleolus;bilateral;front;142;665
 LM;foot;Lateral bony protrusion of ankle, Tip of lateral malleolus;bilateral;front;120;671
 CAL;foot;Posterior point of heel;bilateral;back;122;719
 FMH1;foot;Medial point on the head of 1st Metatarsus;bilateral;front;129;704
 FMH5;foot;Lateral point on the head of 5th Metatarsus;bilateral;front;107;695
 TT2;foot;Anterior point of 2nd toe;bilateral;front;108;711
-MC;leg;The most medial point on the border of the medial tibial condyle;bilateral;front;137;523
-LC;leg;The most lateral point on the border of the lateral tibial condyle;bilateral;front;109;523
-TT;leg;Tibial tuberosity;bilateral;front;123;538
+MC;shank;The most medial point on the border of the medial tibial condyle;bilateral;front;137;523
+LC;shank;The most lateral point on the border of the lateral tibial condyle;bilateral;front;109;523
+TT;shank;Tibial tuberosity;bilateral;front;123;538
 T8;torso;Processus Spinosus (spinal process) of the 8th thoracic vertebra;unilateral;back;146;195
 IJ;torso;Deepest point of Incisura Jugularis (suprasternal notch);unilateral;front;150;132
 PX;torso;Processus Xiphoideus (xiphoid process), most caudal point on the sternum;unilateral;front;150;209
