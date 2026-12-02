@@ -660,9 +660,9 @@ function addMarker(
     line.style.backgroundColor = 'black';
     let angle;
     if (isLeftSide) {
-        angle = -120 - Math.random() * 60;
+        angle = angle = -250 + Math.random() * 140; // -250 à -110 minimum + Math.random() * (maximum - minimum)
     } else {
-        angle = -30 + Math.random() * 60;
+        angle = -70 + Math.random() * 140;  // -70 à +70
     }
     line.style.left = x + 'px';
     line.style.transform = `rotate(${angle}deg)`;
