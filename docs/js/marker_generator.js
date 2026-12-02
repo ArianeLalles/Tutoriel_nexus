@@ -660,7 +660,7 @@ function addMarker(
     line.style.backgroundColor = 'black';
     if (isLeftSide) {
         line.style.left = x + 'px';
-        line.style.transform = 'rotate(-60deg)';
+        line.style.transform = 'rotate(-135deg)';
     } else {
         line.style.left = x + 'px';
         line.style.transform = 'rotate(20deg)';
@@ -671,30 +671,22 @@ function addMarker(
     if (showLabels) {
         let labelX;
         let labelY;
-        if (isLeftSide) {
-            labelX = x;
-            labelY = y - offset;
-        }
-        else {
-            labelX = x;
-            labelY = y - offset;
-        }
 
-    label.className = 'generated-marker';
-    label.innerText = markerName;
-    label.style.position = 'absolute';
-    label.style.left = labelX + 'px';
-    label.style.top = labelY + 'px';
-    if (isLeftSide) {
-        labelX = x - offset * 0.6;
-        labelY = y - offset * 0.9;
-    } else {
-        labelX = x + offset * 0.9;
-        labelY = y - offset * 0.3;
-    }
-        label.style.fontSize = '12px';
-        label.style.fontWeight = 'bold';
-        container.appendChild(label);
+        label.className = 'generated-marker';
+        label.innerText = markerName;
+        label.style.position = 'absolute';
+        if (isLeftSide) {
+            labelX = x + offset * Math.cos(-135 * Math.PI / 180);
+            labelY = y + offset * Math.sin(-135 * Math.PI / 180);
+        } else {
+            labelX = x + offset * Math.cos(20 * Math.PI / 180);
+            labelY = y + offset * Math.sin(20 * Math.PI / 180);
+        }
+            label.style.left = labelX + 'px';
+            label.style.top = labelY + 'px';
+            label.style.fontSize = '12px';
+            label.style.fontWeight = 'bold';
+            container.appendChild(label);
     }
 }
 
