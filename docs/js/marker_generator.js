@@ -646,7 +646,7 @@ function addMarker(
         offset = 20 + (leftOffsetCounter % 4) * 10;
         leftOffsetCounter++;
     } else {
-        offset = 20 + (leftOffsetCounter % 4) * 10;;
+        offset = 20 + (rightOffsetCounter % 4) * 10;
         rightOffsetCounter++;
     }
 
@@ -654,15 +654,16 @@ function addMarker(
     line.className = 'generated-marker';
     line.style.position = 'absolute';
     line.style.top = y + 'px';
-    line.style.width = '1px';
-    line.style.height = offset + 'px';
+    line.style.width = offset + 'px';
+    line.style.height = '1px';
+    line.style.transformOrigin = 'left center';
     line.style.backgroundColor = 'black';
     if (isLeftSide) {
         line.style.left = x + 'px';
-        line.style.top = (y - offset) + 'px';
+        line.style.transform = 'rotate(-20deg)';
     } else {
         line.style.left = x + 'px';
-        line.style.top = (y - offset) + 'px';
+        line.style.transform = 'rotate(20deg)';
     }
     container.appendChild(line);
 
