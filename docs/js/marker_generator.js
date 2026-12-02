@@ -429,7 +429,9 @@ function exportSelectedMarkers() {
             marker.Location,
             marker.Side,
             marker.BodyView,
-            marker.PlacementTips
+            marker.PlacementTips,
+            marker.X,
+            marker.Y
         ].join(";") + "\n";
     });
 
