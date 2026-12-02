@@ -19,12 +19,19 @@
 - Export du tableau descriptif (.csv)
 
 <span style="color:blue"> Pour tout ajout de marqueurs ou d'un modèle spécifique, exporter le csv, et remplir les colonnes (**en Anglais**):
+
     - Name : nom du marqueur (e.g. HV)
+
     - Segment : segment de rattachement
+
     - Location : descriptif pour le placer
+
     - Side : unilateral ou bilateral
+
     - BodyView : front ou back (sur le skelette pour l'affichage du point)
+
     - PlacementTips : si applicable, tips pour identifier le point plus facilement
+    
     - X et Y : **Ne pas toucher, correspond aux coordonnées sur l'image** </span>
 
 <div id="model-selection"></div>
