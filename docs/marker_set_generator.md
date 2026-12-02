@@ -16,21 +16,15 @@
 - Ajouter des marqueurs - **cliquer sur la figure à l'emplacement du marqueur** - *nommage auto M1 à Mx, en bleu*
 - Rafraichir la page pour recommencer - *CTRL + F5*
 
-<div style="color:blue; font-size:0.85em;">
 
 Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, exporter le CSV puis remplir/modifier **uniquement** les colonnes suivantes (**en anglais**) :
 
 - **Name** : nom du marqueur (ex. *HV*) si le nom n'a pas déjà été modifié dans l'interface
-
 - **Segment** : segment de rattachement
-
 - **Location** : descriptif permettant de positionner le marqueur
-
 - **Side** : *unilateral* ou *bilateral*
-
 - **PlacementTips** : si applicable, conseils pour identifier le point plus facilement
 
-</div>
 
 <div id="model-selection"></div>
 
