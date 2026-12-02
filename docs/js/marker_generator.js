@@ -643,10 +643,10 @@ function addMarker(
 
     let offset
     if (isLeftSide) {
-        offset = 20 + (leftOffsetCounter % 4) * 10;
+        offset = 30 + (leftOffsetCounter % 3) * 15;
         leftOffsetCounter++;
     } else {
-        offset = 20 + (rightOffsetCounter % 4) * 10;
+        offset = 30 + (rightOffsetCounter % 3) * 15;
         rightOffsetCounter++;
     }
 
@@ -660,7 +660,7 @@ function addMarker(
     line.style.backgroundColor = 'black';
     if (isLeftSide) {
         line.style.left = x + 'px';
-        line.style.transform = 'rotate(-135deg)';
+        line.style.transform = 'rotate(-150deg)';
     } else {
         line.style.left = x + 'px';
         line.style.transform = 'rotate(20deg)';
@@ -676,11 +676,13 @@ function addMarker(
         label.innerText = markerName;
         label.style.position = 'absolute';
         if (isLeftSide) {
-            labelX = x + offset * Math.cos(-135 * Math.PI / 180);
-            labelY = y + offset * Math.sin(-135 * Math.PI / 180);
+            labelX = x + offset * Math.cos(-150 * Math.PI / 180);
+            labelY = y + offset * Math.sin(-150 * Math.PI / 180);
+            label.style.transform = 'translate(-100%, -50%)';
         } else {
             labelX = x + offset * Math.cos(20 * Math.PI / 180);
             labelY = y + offset * Math.sin(20 * Math.PI / 180);
+            label.style.transform = 'translate(0, -50%)';
         }
             label.style.left = labelX + 'px';
             label.style.top = labelY + 'px';
