@@ -639,13 +639,13 @@ function addMarker(
     line.style.position = 'absolute';
     line.style.top = y + 'px';
     line.style.width = '35px';
-    line.style.height = '2px';
+    line.style.height = '1px';
     line.style.backgroundColor = 'black';
     if (isLeftSide) {
-        line.style.left = x + 'px';
+        line.style.left = (x - 35) + 'px';
         line.style.width = '35px';
     } else {
-        line.style.left = (x - 35) + 'px';
+        line.style.left = x + 'px';
         line.style.width = '35px';
     }
     container.appendChild(line);
@@ -657,11 +657,11 @@ function addMarker(
         label.style.position = 'absolute';
         label.style.top = (y - 10) + 'px';
         if (isLeftSide) {
-            label.style.left = (x + 45) + 'px';
-            label.style.transform = 'translateY(-50%)';
+            label.style.left = (x - 40) + 'px';
+            label.style.transform = 'translateY(-100%, -50%)';
         } else {
-            label.style.left = (x - 45) + 'px';
-            label.style.transform = 'translate(-100%, -50%)';
+            label.style.left = (x + 40) + 'px';
+            label.style.transform = 'translate(-50%)';
         }
         label.style.fontSize = '12px';
         label.style.fontWeight = 'bold';
