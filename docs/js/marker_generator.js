@@ -161,6 +161,18 @@ function createMarkerSelector(selectedModel) {
         Unselect All
     </button>
 
+    <button id="eraseManualMarkers"
+            style="
+                background-color:#D9D9D9;
+                color:black;
+                border:none;
+                padding:10px 20px;
+                border-radius:6px;
+                cursor:pointer;
+                font-weight:bold;">
+        Erase Manual Markers
+    </button>
+
     <button id="toggleLabels"
         style="
             background-color:#FFFFFF;
@@ -288,6 +300,20 @@ function createMarkerSelector(selectedModel) {
                 );
             });
         });
+    
+    document.getElementById('eraseManualMarkers')
+        .addEventListener('click', () => {
+            customMarkers = [];
+            customMarkerCounter = 1;
+            customNames = Object.fromEntries(
+                Object.entries(customNames)
+                    .filter(([key]) => !key.startsWith('M'))
+            );
+            createMarkerSelector(
+                document.getElementById('modelSelect').value
+            );
+        });
+
     updateTable();
 }
 
@@ -593,65 +619,54 @@ function addMarker(
     markerName,
     isManual = false
 ) {
-
     const dot = document.createElement('div');
-
     dot.className = 'generated-marker';
-
     dot.style.position = 'absolute';
     dot.style.left = x + 'px';
     dot.style.top = y + 'px';
-
     dot.style.width = '16px';
     dot.style.height = '16px';
-
     dot.style.backgroundColor = isManual ? 'blue' : 'red';
-
-    dot.style.border =
-        '2px solid white';
-
+    dot.style.border = '2px solid white';
     dot.style.borderRadius = '50%';
-
-    dot.style.transform =
-        'translate(-50%, -50%)';
-
+    dot.style.transform = 'translate(-50%, -50%)';
     container.appendChild(dot);
 
+    const isLeftSide = x < img.width / 2;
+
+    const line = document.createElement('div');
+    line.className = 'generated-marker';
+    line.style.position = 'absolute';
+    line.style.top = y + 'px';
+    line.style.width = '35px';
+    line.style.height = '2px';
+    line.style.backgroundColor = 'black';
+    if (isLeftSide) {
+        line.style.left = x + 'px';
+        line.style.width = '35px';
+    } else {
+        line.style.left = (x - 35) + 'px';
+        line.style.width = '35px';
+    }
+    container.appendChild(line);
+
     if (showLabels) {
-
-        const label =
-            document.createElement('div');
-
-        label.className =
-            'generated-marker';
-
-        label.innerText =
-            markerName;
-
-        label.style.position =
-            'absolute';
-
-        label.style.left =
-            (x - 10) + 'px';
-
-        label.style.top =
-            (y - 30) + 'px';
-
-        label.style.transform =
-            'translateX(-50%)';
-
-        label.style.fontSize =
-            '12px';
-
-        label.style.fontWeight =
-            'bold';
-
-        label.style.backgroundColor =
-            'white';
-
-        label.style.padding =
-            '2px';
-
+        const label = document.createElement('div');
+        label.className = 'generated-marker';
+        label.innerText = markerName;
+        label.style.position = 'absolute';
+        label.style.top = (y - 10) + 'px';
+        if (isLeftSide) {
+            label.style.left = (x + 45) + 'px';
+            label.style.transform = 'translateY(-50%)';
+        } else {
+            label.style.left = (x - 45) + 'px';
+            label.style.transform = 'translate(-100%, -50%)';
+        }
+        label.style.fontSize = '12px';
+        label.style.fontWeight = 'bold';
+        label.style.backgroundColor = 'white';
+        label.style.padding = '2px';
         container.appendChild(label);
     }
 }

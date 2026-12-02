@@ -12,9 +12,11 @@
 
 <span style="color:red">Bien lire les références au préalable, les points présentés concernent ceux où les marqueurs sont positionnés</span>
 
-- Renommer les marqueurs **Rename marker** - *a faire un par un, cocher la case correspondante*
+- Renommer les marqueurs **Edit** - *a faire un par un, cocher la case correspondante*
 
 - Ajouter des marqueurs - **cliquer sur la figure à l'emplacement du marqueur** - *nommage auto M1 à Mx, en bleu*
+
+- Rafraichir la page pour recommencer - *CTRL + F5*
 
 <div id="model-selection"></div>
 
