@@ -161,18 +161,6 @@ function createMarkerSelector(selectedModel) {
         Unselect All
     </button>
 
-    <button id="renameSelectedMarker"
-        style="
-            background-color:#FFE599;
-            color:black;
-            border:none;
-            padding:10px 20px;
-            border-radius:6px;
-            cursor:pointer;
-            font-weight:bold;">
-        Rename Marker
-    </button>
-
     <button id="toggleLabels"
         style="
             background-color:#FFFFFF;
@@ -208,14 +196,27 @@ function createMarkerSelector(selectedModel) {
     `;
 
     filteredMarkers.forEach(marker => {
-
         html += `
         <label>
+
             <input type="checkbox"
                 class="marker-checkbox"
                 value="${marker.Name}">
+
             ${customNames[marker.Name] || marker.Name}
+
         </label>
+
+        <button
+            class="edit-marker"
+            data-marker="${marker.Name}"
+            style="
+            margin-left:4px;
+            font-size:10px;
+            padding:2px 6px;">
+            Edit
+        </button>
+
         <br>
         `;
     });
@@ -257,45 +258,36 @@ function createMarkerSelector(selectedModel) {
     document.getElementById('exportFigure')
     .addEventListener('click', exportFigure);
 
-    document.getElementById('renameSelectedMarker')
-        .addEventListener('click', () => {
-            const selected = Array.from(
-                document.querySelectorAll(
-                    '.marker-checkbox:checked'
-                )
-            );
-            if (selected.length !== 1) {
-                alert(
-                    'Select exactly one marker.'
-                );
-                return;
-            }
-            const markerName =
-                selected[0].value;
-            const newName =
-                prompt(
-                    'New marker name:',
-                    customNames[markerName] || markerName
-                );
-            if (newName === null)
-                return;
-            if (newName.trim() === '') {
-                delete customNames[markerName];
-            } else {
-                customNames[markerName] =
-                    newName.trim();
-            }
-            createMarkerSelector(
-                document.getElementById('modelSelect').value
-            );
-        });
-
     document
         .querySelectorAll('.marker-checkbox')
         .forEach(cb => {
             cb.addEventListener('change', updateTable);
         });
 
+    document
+        .querySelectorAll('.edit-marker')
+        .forEach(btn => {
+            btn.addEventListener('click', e => {
+                const markerName =
+                    e.target.dataset.marker;
+                const newName =
+                    prompt(
+                        'New marker name:',
+                        customNames[markerName] || markerName
+                    );
+                if (newName === null)
+                    return;
+                if (newName.trim() === '') {
+                    delete customNames[markerName];
+                } else {
+                    customNames[markerName] =
+                        newName.trim();
+                }
+                createMarkerSelector(
+                    document.getElementById('modelSelect').value
+                );
+            });
+        });
     updateTable();
 }
 
@@ -469,7 +461,9 @@ window.addEventListener('load', () => {
                 IsManual: true
             });
 
-            updateTable();
+            createMarkerSelector(
+                document.getElementById('modelSelect').value
+            );
 
             document.getElementById('coords').innerText =
                 `${img.id} : X=${x} ; Y=${y}`;
