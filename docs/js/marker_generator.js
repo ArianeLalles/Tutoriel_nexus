@@ -334,13 +334,6 @@ function updateTable() {
             ...customMarkers
     ];
 
-    const nbSegments =
-    new Set(
-        selectedMarkers.map(
-            marker => marker.Segment
-        )
-    ).size;
-
     const nbMarkers = allMarkers.reduce((count, marker) => {
         if (marker.Side === 'bilateral') {
             return count + 2;
@@ -352,7 +345,6 @@ function updateTable() {
     <h3>Selected Markers</h3>
 
     <p><b>Total markers:</b> ${nbMarkers}</p>
-    <p><b>Total segments:</b> ${nbSegments}</p>
 
     <button id="exportCsv"
             style="
@@ -436,7 +428,8 @@ function exportSelectedMarkers() {
             marker.Segment,
             marker.Location,
             marker.Side,
-            marker.BodyView
+            marker.BodyView,
+            marker.PlacementTips
         ].join(";") + "\n";
     });
 
