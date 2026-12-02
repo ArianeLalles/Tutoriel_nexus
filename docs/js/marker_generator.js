@@ -641,13 +641,19 @@ function addMarker(
 
     const isLeftSide = x < img.width / 2;
 
-    let offset
+    let offset;
+    let angle;
+
     if (isLeftSide) {
+        const idx = leftOffsetCounter++;
         offset = 30 + (leftOffsetCounter % 3) * 20;
-        leftOffsetCounter++;
+        const leftAngles = [-110, -140, -170, -190, -220, -250];
+        angle = leftAngles[idx % leftAngles.length];
     } else {
-        offset = 30 + (rightOffsetCounter % 3) * 20;
-        rightOffsetCounter++;
+        const idx = rightOffsetCounter++;
+        offset = 30 + (rightOffsetCounter % 3) * 20
+        const rightAngles = [-70, -40, -10, 10, 40, 70];
+        angle = rightAngles[idx % rightAngles.length];
     }
 
     const line = document.createElement('div');
@@ -658,12 +664,6 @@ function addMarker(
     line.style.height = '1px';
     line.style.transformOrigin = 'left center';
     line.style.backgroundColor = 'black';
-    let angle;
-    if (isLeftSide) {
-        angle = angle = -250 + Math.random() * 140; // -250 à -110 minimum + Math.random() * (maximum - minimum)
-    } else {
-        angle = -70 + Math.random() * 140;  // -70 à +70
-    }
     line.style.left = x + 'px';
     line.style.transform = `rotate(${angle}deg)`;
 
