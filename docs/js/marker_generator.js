@@ -674,10 +674,11 @@ function addMarker(
     while (collision) {
         collision = false;
         for (const pos of usedLabels) {
-            const dx = Math.abs(labelX - pos.x);
-            const dy = Math.abs(labelY - pos.y);
-            if (dx < 100 && dy < 25) {
-                labelY -= 25;
+            if (
+                Math.abs(labelX - pos.x) < 10 &&
+                Math.abs(labelY - pos.y) < 20
+            ) {
+                labelY -= 15;
                 collision = true;
                 break;
             }
