@@ -540,6 +540,8 @@ function drawSelectedMarkers() {
         ...customMarkers
     ];
 
+    const usedLabels = [];
+
     allMarkers.forEach(marker => {
 
         const x = parseFloat(marker.X);
@@ -581,7 +583,8 @@ function drawSelectedMarkers() {
             x,
             y,
             labelName,
-            marker.IsManual
+            marker.IsManual,
+            usedLabels
         );
 
         if (marker.Side === 'bilateral') {
@@ -604,7 +607,8 @@ function drawSelectedMarkers() {
                 img,
                 mirrorX,
                 y,
-                mirrorLabel
+                mirrorLabel,
+                usedLabels
             );
 
         }
@@ -617,7 +621,8 @@ function addMarker(
     x,
     y,
     markerName,
-    isManual = false
+    isManual = false,
+    usedLabels = []
 ) {
     const dot = document.createElement('div');
     dot.className = 'generated-marker';
@@ -651,18 +656,46 @@ function addMarker(
     container.appendChild(line);
 
     if (showLabels) {
-        const label = document.createElement('div');
-        label.className = 'generated-marker';
-        label.innerText = markerName;
-        label.style.position = 'absolute';
-        label.style.top = (y - 10) + 'px';
+        let labelX;
+        let labelY;
+        const isLeftSide = x < img.width / 2;
         if (isLeftSide) {
-            label.style.left = (x - 40) + 'px';
-            label.style.transform = 'translateY(-100%, -50%)';
-        } else {
-            label.style.left = (x + 40) + 'px';
-            label.style.transform = 'translate(-50%)';
+            labelX = x - 40;
+            labelY = y;
         }
+        else {
+            labelX = x + 40;
+            labelY = y;
+        }
+
+    let collision = true;
+    while (collision) {
+        collision = false;
+        for (const pos of usedLabels) {
+            const dx = Math.abs(labelX - pos.x);
+            const dy = Math.abs(labelY - pos.y);
+            if (dx < 100 && dy < 25) {
+                labelY -= 25;
+                collision = true;
+                break;
+            }
+        }
+    }
+
+    usedLabels.push({
+        x: labelX, y: labelY
+    });
+
+    label.className = 'generated-marker';
+    label.innerText = markerName;
+    label.style.position = 'absolute';
+    label.style.left = labelX + 'px';
+    label.style.top = labelY + 'px';
+    if (isLeftSide) {
+        label.style.transform = 'translate(-100%, -50%)';
+    } else {
+        label.style.transform = 'translateY(-50%)';
+    }
         label.style.fontSize = '12px';
         label.style.fontWeight = 'bold';
         label.style.backgroundColor = 'white';
