@@ -646,12 +646,12 @@ function addMarker(
 
     if (isLeftSide) {
         const idx = leftOffsetCounter++;
-        offset = 30 + (leftOffsetCounter % 3) * 20;
+        offset = 40 + (leftOffsetCounter % 3) * 20;
         const leftAngles = [-110, -140, -170, -190, -220, -250];
         angle = leftAngles[idx % leftAngles.length];
     } else {
         const idx = rightOffsetCounter++;
-        offset = 30 + (rightOffsetCounter % 3) * 20
+        offset = 40 + (rightOffsetCounter % 3) * 20
         const rightAngles = [-70, -40, -10, 10, 40, 70];
         angle = rightAngles[idx % rightAngles.length];
     }
