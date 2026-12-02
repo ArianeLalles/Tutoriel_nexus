@@ -608,6 +608,7 @@ function drawSelectedMarkers() {
                 mirrorX,
                 y,
                 mirrorLabel,
+                marker.IsManual,
                 usedLabels
             );
 
@@ -655,10 +656,11 @@ function addMarker(
     }
     container.appendChild(line);
 
+    const label = document.createElement('div');
+    
     if (showLabels) {
         let labelX;
         let labelY;
-        const isLeftSide = x < img.width / 2;
         if (isLeftSide) {
             labelX = x - 40;
             labelY = y;
