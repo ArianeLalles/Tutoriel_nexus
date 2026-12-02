@@ -4,6 +4,8 @@ let showLabels = true;
 let customNames = {};
 let customMarkers = [];
 let customMarkerCounter = 1;
+let leftOffsetCounter = 0;
+let rightOffsetCounter = 0;
 
 Promise.all([
     fetch('markers.csv').then(r => r.text()),
@@ -517,6 +519,9 @@ window.addEventListener('load', () => {
 
 function drawSelectedMarkers() {
 
+    leftOffsetCounter = 0;
+    rightOffsetCounter = 0;
+
     const frontContainer =
         document.getElementById('front-container');
 
@@ -540,7 +545,6 @@ function drawSelectedMarkers() {
         ...customMarkers
     ];
 
-    const usedLabels = [];
 
     allMarkers.forEach(marker => {
 
@@ -583,8 +587,7 @@ function drawSelectedMarkers() {
             x,
             y,
             labelName,
-            marker.IsManual,
-            usedLabels
+            marker.IsManual
         );
 
         if (marker.Side === 'bilateral') {
@@ -608,8 +611,7 @@ function drawSelectedMarkers() {
                 mirrorX,
                 y,
                 mirrorLabel,
-                marker.IsManual,
-                usedLabels
+                marker.IsManual
             );
 
         }
@@ -622,8 +624,7 @@ function addMarker(
     x,
     y,
     markerName,
-    isManual = false,
-    usedLabels = []
+    isManual = false
 ) {
     const dot = document.createElement('div');
     dot.className = 'generated-marker';
@@ -640,54 +641,41 @@ function addMarker(
 
     const isLeftSide = x < img.width / 2;
 
+    let offset
+    if (isLeftSide) {
+        offset = 40 + (leftOffsetCounter % 3) * 25;
+        leftOffsetCounter++;
+    } else {
+        offset = 40 + (rightOffsetCounter % 3) * 25;
+        rightOffsetCounter++;
+    }
+
     const line = document.createElement('div');
     line.className = 'generated-marker';
     line.style.position = 'absolute';
     line.style.top = y + 'px';
-    line.style.width = '35px';
+    line.style.width = offset + 'px';
     line.style.height = '1px';
     line.style.backgroundColor = 'black';
     if (isLeftSide) {
-        line.style.left = (x - 35) + 'px';
-        line.style.width = '35px';
+        line.style.left = (x - offset) + 'px';
     } else {
-        line.style.left = x + 'px';
-        line.style.width = '35px';
+        line.style.left = (x + offset) + 'px';
     }
     container.appendChild(line);
 
     const label = document.createElement('div');
-    
     if (showLabels) {
         let labelX;
         let labelY;
         if (isLeftSide) {
-            labelX = x - 40;
+            labelX = x - offset;
             labelY = y;
         }
         else {
-            labelX = x + 40;
+            labelX = x + offset;
             labelY = y;
         }
-
-    let collision = true;
-    while (collision) {
-        collision = false;
-        for (const pos of usedLabels) {
-            if (
-                Math.abs(labelX - pos.x) < 10 &&
-                Math.abs(labelY - pos.y) < 20
-            ) {
-                labelY -= 15;
-                collision = true;
-                break;
-            }
-        }
-    }
-
-    usedLabels.push({
-        x: labelX, y: labelY
-    });
 
     label.className = 'generated-marker';
     label.innerText = markerName;
