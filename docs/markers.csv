@@ -10,9 +10,9 @@ MHE;arm;Most medial point on the medial epicondyle of humerus;bilateral;front;73
 LHE;arm;Most lateral point on the lateral epicondyle of humerus;bilateral;front;46;259;
 RS;forearm;Most distal point of radius, Most caudal-lateral point on the radial styloid;bilateral;front;25;357;
 US;forearm;Most distal point of ulna, Most caudal-medial point on the ulnar styloid;bilateral;front;44;359;
-MH2;hand;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;44;426;
-MH5;hand;Medial prominent point on the medial surface of 5th metacarpal;bilateral;front;74;421;
-FT3;hand;Tip of the 3rd finger (R/L);bilateral;front;56;459;
+MH2;hand;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;back;44;426;
+MH5;hand;Medial prominent point on the medial surface of 5th metacarpal;bilateral;back;74;421;
+FT3;hand;Tip of the 3rd finger (R/L);bilateral;back;56;459;
 LFE;thigh;Most lateral point on the lateral epicondyle of femur, boney bump above the joint line;bilateral;front;103;507;Easyer to feel when the knee is bent but needs to be placed when it is straightened
 MFE;thigh;Most medial point on the medial epicondyle of femur, boney bump above the joint line;bilateral;front;135;506;Easyer to feel when the knee is bent but needs to be placed when it is straightened
 FH;shank;Superior point of the fibula;bilateral;front;105;533;
