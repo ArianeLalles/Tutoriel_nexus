@@ -15,20 +15,18 @@
 - Renommer les marqueurs **Edit** - *a faire un par un, cocher la case correspondante*
 - Ajouter des marqueurs - **cliquer sur la figure à l'emplacement du marqueur** - *nommage auto M1 à Mx, en bleu*
 - Rafraichir la page pour recommencer - *CTRL + F5*
-- Export de l'image avec les marqueurs (marker_set.png avec ou sans labels)
-- Export du tableau descriptif (selected_markers.csv)
 
-<span style="color:blue"> Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, exporter le csv, et remplir/modifier **uniquement** ces colonnes (**en Anglais**):</span>
+<div style="color:blue; font-size:0.85em;">
 
-- Name : nom du marqueur (e.g. HV) - si le nom n'a pas déjà été modifié dans l'interface
+Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, exporter le CSV puis remplir/modifier **uniquement** les colonnes suivantes (**en anglais**) :
 
-- Segment : segment de rattachement
+- **Name** : nom du marqueur (ex. *HV*) si le nom n'a pas déjà été modifié dans l'interface
+- **Segment** : segment de rattachement
+- **Location** : descriptif permettant de positionner le marqueur
+- **Side** : *unilateral* ou *bilateral*
+- **PlacementTips** : si applicable, conseils pour identifier le point plus facilement
 
-- Location : descriptif pour le placer
-
-- Side : unilateral ou bilateral
-
-- PlacementTips : si applicable, tips pour identifier le point plus facilement
+</div>
 
 <div id="model-selection"></div>
 
