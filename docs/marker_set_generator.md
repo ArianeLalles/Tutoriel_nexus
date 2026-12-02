@@ -8,7 +8,7 @@
 - [Dumas - Corrigendum](https://www.sciencedirect.com/science/article/pii/S0021929006002740)
 
 
-## Model builder
+## Remarques
 
 <span style="color:red">Bien lire les références au préalable, les points présentés concernent ceux où les marqueurs sont positionnés</span>
 
@@ -17,14 +17,19 @@
 - Rafraichir la page pour recommencer - *CTRL + F5*
 
 
+<small>
+
 Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, exporter le CSV puis remplir/modifier **uniquement** les colonnes suivantes (**en anglais**) :
 
-- **Name** : nom du marqueur (ex. *HV*) si le nom n'a pas déjà été modifié dans l'interface
+- **Name** : nom du marqueur (ex. **HV**) si le nom n'a pas déjà été modifié dans l'interface
 - **Segment** : segment de rattachement
 - **Location** : descriptif permettant de positionner le marqueur
-- **Side** : *unilateral* ou *bilateral*
+- **Side** : **unilateral** ou **bilateral**
 - **PlacementTips** : si applicable, conseils pour identifier le point plus facilement
 
+</small>
+
+## Model builder
 
 <div id="model-selection"></div>
 
