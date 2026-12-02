@@ -643,10 +643,10 @@ function addMarker(
 
     let offset
     if (isLeftSide) {
-        offset = 20 + (leftOffsetCounter % 3) * 20;
+        offset = 30 + (leftOffsetCounter % 3) * 20;
         leftOffsetCounter++;
     } else {
-        offset = 20 + (rightOffsetCounter % 3) * 20;
+        offset = 30 + (rightOffsetCounter % 3) * 20;
         rightOffsetCounter++;
     }
 
@@ -685,7 +685,7 @@ function addMarker(
         } else {
             label.style.transform = 'translate(0, -50%)';
         }
-        
+
         label.style.left = labelX + 'px';
         label.style.top = labelY + 'px';
         label.style.fontSize = '12px';
