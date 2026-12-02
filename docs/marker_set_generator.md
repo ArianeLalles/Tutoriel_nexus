@@ -21,9 +21,13 @@
 Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, exporter le CSV puis remplir/modifier **uniquement** les colonnes suivantes (**en anglais**) :
 
 - **Name** : nom du marqueur (ex. *HV*) si le nom n'a pas déjà été modifié dans l'interface
+
 - **Segment** : segment de rattachement
+
 - **Location** : descriptif permettant de positionner le marqueur
+
 - **Side** : *unilateral* ou *bilateral*
+
 - **PlacementTips** : si applicable, conseils pour identifier le point plus facilement
 
 </div>
