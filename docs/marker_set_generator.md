@@ -15,24 +15,24 @@
 - Renommer les marqueurs **Edit** - *a faire un par un, cocher la case correspondante*
 - Ajouter des marqueurs - **cliquer sur la figure à l'emplacement du marqueur** - *nommage auto M1 à Mx, en bleu*
 - Rafraichir la page pour recommencer - *CTRL + F5*
-- Export de l'image avec les marqueurs (.png avec ou sans labels)
-- Export du tableau descriptif (.csv)
+- Export de l'image avec les marqueurs (marker_set.png avec ou sans labels)
+- Export du tableau descriptif (selected_markers.csv)
 
 <span style="color:blue"> Pour tout ajout de marqueurs ou d'un modèle spécifique, exporter le csv, et remplir les colonnes (**en Anglais**):
 
-    - Name : nom du marqueur (e.g. HV)
+- Name : nom du marqueur (e.g. HV)
 
-    - Segment : segment de rattachement
+- Segment : segment de rattachement
 
-    - Location : descriptif pour le placer
+- Location : descriptif pour le placer
 
-    - Side : unilateral ou bilateral
+- Side : unilateral ou bilateral
 
-    - BodyView : front ou back (sur le skelette pour l'affichage du point)
+- BodyView : front ou back (sur le skelette pour l'affichage du point)
 
-    - PlacementTips : si applicable, tips pour identifier le point plus facilement
+- PlacementTips : si applicable, tips pour identifier le point plus facilement
     
-    - X et Y : **Ne pas toucher, correspond aux coordonnées sur l'image** </span>
+- X et Y : **Ne pas toucher, correspond aux coordonnées sur l'image** </span>
 
 <div id="model-selection"></div>
 
