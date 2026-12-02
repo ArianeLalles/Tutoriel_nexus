@@ -660,7 +660,7 @@ function addMarker(
     if (isLeftSide) {
         line.style.left = (x - offset) + 'px';
     } else {
-        line.style.left = (x + offset) + 'px';
+        line.style.left = x + 'px';
     }
     container.appendChild(line);
 
@@ -689,8 +689,6 @@ function addMarker(
     }
         label.style.fontSize = '12px';
         label.style.fontWeight = 'bold';
-        label.style.backgroundColor = 'white';
-        label.style.padding = '2px';
         container.appendChild(label);
     }
 }
