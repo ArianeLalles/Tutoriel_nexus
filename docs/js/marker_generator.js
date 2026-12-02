@@ -643,10 +643,10 @@ function addMarker(
 
     let offset
     if (isLeftSide) {
-        offset = 30 + (leftOffsetCounter % 3) * 15;
+        offset = 20 + (leftOffsetCounter % 3) * 20;
         leftOffsetCounter++;
     } else {
-        offset = 30 + (rightOffsetCounter % 3) * 15;
+        offset = 20 + (rightOffsetCounter % 3) * 20;
         rightOffsetCounter++;
     }
 
@@ -658,13 +658,15 @@ function addMarker(
     line.style.height = '1px';
     line.style.transformOrigin = 'left center';
     line.style.backgroundColor = 'black';
+    let angle;
     if (isLeftSide) {
-        line.style.left = x + 'px';
-        line.style.transform = 'rotate(-150deg)';
+        angle = -45 - Math.random() * 170;
     } else {
-        line.style.left = x + 'px';
-        line.style.transform = 'rotate(20deg)';
+        angle = 45 + Math.random() * 170;
     }
+    line.style.left = x + 'px';
+    line.style.transform = `rotate(${angle}deg)`;
+
     container.appendChild(line);
 
     const label = document.createElement('div');
@@ -675,13 +677,12 @@ function addMarker(
         label.className = 'generated-marker';
         label.innerText = markerName;
         label.style.position = 'absolute';
+        let angle;
+        labelX = x + offset * Math.cos(angle * Math.PI / 180);
+        labelY = y + offset * Math.sin(angle * Math.PI / 180);
         if (isLeftSide) {
-            labelX = x + offset * Math.cos(-150 * Math.PI / 180);
-            labelY = y + offset * Math.sin(-150 * Math.PI / 180);
             label.style.transform = 'translate(-100%, -50%)';
         } else {
-            labelX = x + offset * Math.cos(20 * Math.PI / 180);
-            labelY = y + offset * Math.sin(20 * Math.PI / 180);
             label.style.transform = 'translate(0, -50%)';
         }
             label.style.left = labelX + 'px';
