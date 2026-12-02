@@ -660,7 +660,7 @@ function addMarker(
     line.style.backgroundColor = 'black';
     if (isLeftSide) {
         line.style.left = x + 'px';
-        line.style.transform = 'rotate(-20deg)';
+        line.style.transform = 'rotate(-60deg)';
     } else {
         line.style.left = x + 'px';
         line.style.transform = 'rotate(20deg)';
@@ -686,9 +686,11 @@ function addMarker(
     label.style.left = labelX + 'px';
     label.style.top = labelY + 'px';
     if (isLeftSide) {
-        label.style.transform = 'translate(-50%, -100%)';
+        labelX = x - offset * 0.6;
+        labelY = y - offset * 0.9;
     } else {
-        label.style.transform = 'translateY(-50%, -100%)';
+        labelX = x + offset * 0.9;
+        labelY = y - offset * 0.3;
     }
         label.style.fontSize = '12px';
         label.style.fontWeight = 'bold';
