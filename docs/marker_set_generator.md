@@ -18,9 +18,9 @@
 - Export de l'image avec les marqueurs (marker_set.png avec ou sans labels)
 - Export du tableau descriptif (selected_markers.csv)
 
-<span style="color:blue"> Pour tout ajout de marqueurs ou d'un modèle spécifique, exporter le csv, et remplir les colonnes (**en Anglais**):
+<span style="color:blue"> Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, exporter le csv, et remplir/modifier **uniquement** ces colonnes (**en Anglais**):</span>
 
-- Name : nom du marqueur (e.g. HV)
+- Name : nom du marqueur (e.g. HV) - si le nom n'a pas déjà été modifié dans l'interface
 
 - Segment : segment de rattachement
 
@@ -28,11 +28,7 @@
 
 - Side : unilateral ou bilateral
 
-- BodyView : front ou back (sur le skelette pour l'affichage du point)
-
 - PlacementTips : si applicable, tips pour identifier le point plus facilement
-    
-- X et Y : **Ne pas toucher, correspond aux coordonnées sur l'image** </span>
 
 <div id="model-selection"></div>
 
