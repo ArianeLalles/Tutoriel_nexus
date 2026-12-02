@@ -660,9 +660,9 @@ function addMarker(
     line.style.backgroundColor = 'black';
     let angle;
     if (isLeftSide) {
-        angle = -45 - Math.random() * 170;
+        angle = -120 - Math.random() * 60;
     } else {
-        angle = 45 + Math.random() * 170;
+        angle = -30 + Math.random() * 60;
     }
     line.style.left = x + 'px';
     line.style.transform = `rotate(${angle}deg)`;
@@ -677,12 +677,16 @@ function addMarker(
         label.className = 'generated-marker';
         label.innerText = markerName;
         label.style.position = 'absolute';
-        let angle;
-        labelX = x + offset * Math.cos(angle * Math.PI / 180);
-        labelY = y + offset * Math.sin(angle * Math.PI / 180);
+
         if (isLeftSide) {
+            angle = -120 - Math.random() * 60;
+            labelX = x + offset * Math.cos(angle * Math.PI / 180);
+            labelY = y + offset * Math.sin(angle * Math.PI / 180);
             label.style.transform = 'translate(-100%, -50%)';
         } else {
+            angle = -30 + Math.random() * 60;
+            labelX = x + offset * Math.cos(angle * Math.PI / 180);
+            labelY = y + offset * Math.sin(angle * Math.PI / 180);
             label.style.transform = 'translate(0, -50%)';
         }
             label.style.left = labelX + 'px';
