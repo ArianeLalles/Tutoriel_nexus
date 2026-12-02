@@ -414,7 +414,7 @@ function exportSelectedMarkers() {
     );
 
     let csv =
-        "Name;Segment;Location;Side;BodyView\n";
+        "Name;Segment;Location;Side;BodyView;PlacementTips;X;Y\n";
 
     const exportedMarkers = [
         ...selectedMarkers,
