@@ -540,19 +540,7 @@ function drawSelectedMarkers() {
         ...customMarkers
     ];
 
-    const img = document.getElementById('frontImage');
-
-    console.log(img.width);
-    console.log(img.height);
-
     allMarkers.forEach(marker => {
-
-        const x = parseFloat(marker.X) * img.width;
-        const y = parseFloat(marker.Y) * img.height;
-
-        if (isNaN(x) || isNaN(y))
-            return;
-
         const img =
             marker.BodyView === 'back'
             ? document.getElementById('backImage')
@@ -562,6 +550,12 @@ function drawSelectedMarkers() {
             marker.BodyView === 'back'
             ? backContainer
             : frontContainer;
+
+        const x = parseFloat(marker.X) * img.width;
+        const y = parseFloat(marker.Y) * img.height;
+
+        if (isNaN(x) || isNaN(y))
+            return;
 
         let labelName;
         
