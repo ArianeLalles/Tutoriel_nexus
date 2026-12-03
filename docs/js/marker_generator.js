@@ -651,7 +651,7 @@ function addMarker(
         angle = rightAngles[idx % rightAngles.length];
     }
 
-    if (showLines) {
+    if (showLabels) {
         const line = document.createElement('div');
         line.className = 'generated-marker';
         line.style.position = 'absolute';
