@@ -651,18 +651,20 @@ function addMarker(
         angle = rightAngles[idx % rightAngles.length];
     }
 
-    const line = document.createElement('div');
-    line.className = 'generated-marker';
-    line.style.position = 'absolute';
-    line.style.top = y + 'px';
-    line.style.width = offset + 'px';
-    line.style.height = '1px';
-    line.style.transformOrigin = 'left center';
-    line.style.backgroundColor = 'black';
-    line.style.left = x + 'px';
-    line.style.transform = `rotate(${angle}deg)`;
+    if (showLines) {
+        const line = document.createElement('div');
+        line.className = 'generated-marker';
+        line.style.position = 'absolute';
+        line.style.top = y + 'px';
+        line.style.width = offset + 'px';
+        line.style.height = '1px';
+        line.style.transformOrigin = 'left center';
+        line.style.backgroundColor = 'black';
+        line.style.left = x + 'px';
+        line.style.transform = `rotate(${angle}deg)`;
 
-    container.appendChild(line);
+        container.appendChild(line);
+    }
 
     const label = document.createElement('div');
     if (showLabels) {

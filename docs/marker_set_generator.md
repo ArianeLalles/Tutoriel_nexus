@@ -39,7 +39,7 @@ Pour tout ajout de marqueurs ou d'un modèle spécifique dans l'interface, expor
 
 <div id="figure-container"
     style="
-            padding:50px;
+            padding:120px;
             background:white;">
 
     <div style="display:flex; gap:30px;">
