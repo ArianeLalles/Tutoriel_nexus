@@ -466,8 +466,8 @@ window.addEventListener('load', () => {
 
             const rect = img.getBoundingClientRect();
 
-            const x = Math.round(event.clientX - rect.left);
-            const y = Math.round(event.clientY - rect.top);
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
 
             const newMarkerName = "M" + customMarkerCounter++;
             customMarkers.push({
@@ -540,11 +540,15 @@ function drawSelectedMarkers() {
         ...customMarkers
     ];
 
+    const img = document.getElementById('frontImage');
+
+    console.log(img.width);
+    console.log(img.height);
 
     allMarkers.forEach(marker => {
 
-        const x = parseFloat(marker.X);
-        const y = parseFloat(marker.Y);
+        const x = parseFloat(marker.X) * img.width;
+        const y = parseFloat(marker.Y) * img.height;
 
         if (isNaN(x) || isNaN(y))
             return;
