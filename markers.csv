@@ -1,0 +1,38 @@
+﻿Name;Segment;Location;Side;BodyView;PlacementTips;X;Y
+MHE;arm;Most medial point on the medial epicondyle of humerus;bilateral;front;;0.251028807;0.359724613
+LHE;arm;Most lateral point on the lateral epicondyle of humerus;bilateral;front;;0.148148148;0.363166954
+EL;arm;Most caudal point on lateral epicondyle;bilateral;front;;0.148148148;0.363166954
+EM;arm;Most caudal point on lateral epicondyle ;bilateral;front;;0.251028807;0.359724613
+SC;clavicle;Most ventral point on the sternoclavicular joint;bilateral;front;;0.473251029;0.184165232
+AC;clavicle;Most dorsal point on the acromioclavicular joint (shared with the scapula);bilateral;front;;0.271604938;0.168674699
+CAL;foot;Posterior point of heel;bilateral;back;Above the rubber sole.;0.411522634;0.941935484
+MM;foot;Most distal point on the medial side of tibia, Tip of medial malleolus;bilateral;front;Subjects can flex and point their foot;0.477366255;0.932874355
+LM;foot;Lateral bony protrusion of ankle, Tip of lateral malleolus;bilateral;front;Subjects can flex and point their foot;0.399176955;0.932874355
+FMH1;foot;Medial point on the head of 1st Metatarsus;bilateral;front;Subjects can go on the ball of their foot/wiggle their toes. The marker must not move while the toes are extended. ;0.427983539;0.986230637
+FMH5;foot;Lateral point on the head of 5th Metatarsus;bilateral;front;Subjects can go on the ball of their foot/wiggle their toes. The marker must not move while the toes are extended. ;0.353909465;0.970740103
+TT2;foot;Anterior point of 2nd toe;bilateral;front;;0.358024691;0.994836489
+RS;forearm;Most distal point of radius, Most caudal-lateral point on the radial styloid;bilateral;front;;0.082304527;0.499139415
+US;forearm;Most distal point of ulna, Most caudal-medial point on the ulnar styloid;bilateral;front;;0.144032922;0.500860585
+FT3;hand;Tip of the 3rd finger (R/L);bilateral;back;;0.086419753;0.564516129
+MH2;hand;Lateral prominent point on the lateral surface of 2nd metacarpal;bilateral;front;;0.065843621;0.549053356
+MH5;hand;Medial prominent point on the medial surface of 5th metacarpal;bilateral;front;;0.160493827;0.550774527
+HV;head;Top of the head in the mid-sagittal plane;unilateral;front;;0.497942387;0.003442341
+SEL;head;Greatest indentation of the nasal root depression in the mid-sagittal plane;unilateral;front;;0.497942387;0.056798623
+PSIS;pelvis;Most prominent points on the posterior superior spine;bilateral;back;Bend forward;0.407407407;0.4
+ASIS;pelvis;Most prominent point on the anterior superior spine;bilateral;front;;0.329218107;0.437177281
+TS;scapula;Trigonum Spinae Scapulae (root of the spine), the midpoint of the triangular surface on the medial border of the scapula in line with the scapular spine;bilateral;back;;0.378600823;0.203225806
+AI;scapula;Angulus Inferior (inferior angle), most caudal point of the scapula;bilateral;back;;0.374485597;0.259677419
+AA;scapula;Angulus Acromialis (acromial angle), most laterodorsal point of the scapula;bilateral;back;;0.251028807;0.2
+PC;scapula;Most ventral point of processus coracoideus;bilateral;front;;0.251028807;0.189328744
+FH;shank;Superior point of the fibula;bilateral;front;;0.353909465;0.748709122
+MC;shank;The most medial point on the border of the medial tibial condyle;bilateral;front;;0.452674897;0.736660929
+LC;shank;The most lateral point on the border of the lateral tibial condyle;bilateral;front;;0.358024691;0.734939759
+TT;shank;Tibial tuberosity;bilateral;front;;0.411522634;0.755593804
+LFE;thigh;Most lateral point on the lateral epicondyle of femur, boney bump above the joint line;bilateral;front;Easyer to feel when the knee is bent but needs to be placed when it is straightened;0.341563786;0.710843373
+MFE;thigh;Most medial point on the medial epicondyle of femur, boney bump above the joint line;bilateral;front;Easyer to feel when the knee is bent but needs to be placed when it is straightened;0.452674897;0.707401033
+C7;torso;Superior tip of the spine of the 7th cervical vertebra;unilateral;back;Head bend, looking the floor;0.485596708;0.164516129
+T8;torso;Processus Spinosus (spinal process) of the 8th thoracic vertebra;unilateral;back;Bend forward rolling the back;0.485596708;0.259677419
+A;torso;Most lateral point on the lateral edge of the acromial process of scapula;bilateral;front;;0.271604938;0.168674699
+SUP;torso;Lowest point in the notch in the upper edge of the breastbone;unilateral;front;;0.497942387;0.189328744
+IJ;torso;Deepest point of Incisura Jugularis (suprasternal notch);unilateral;front;;0.497942387;0.189328744
+PX;torso;Processus Xiphoideus (xiphoid process), most caudal point on the sternum;unilateral;front;;0.497942387;0.290877797
